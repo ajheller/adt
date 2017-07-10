@@ -590,7 +590,7 @@ function [A,ffn,numHeader,repChar,hl,fpos] = txt2mat(varargin)
 
 % --- Author: -------------------------------------------------------------
 %   Copyright 2005-2014 Andres
-%   $Revision: 6.60.0 $  $Date: 2014/03/23 21:52:03 $
+%   $Revision: 6.60.1 $  $Date: 2017/03/30 22:40:03 $
 % --- E-Mail: -------------------------------------------------------------
 % x=-2:3;
 % disp(char(round([polyval([-0.32,0.43,1.75,-5.90,-0.95,116],x),...
@@ -664,6 +664,10 @@ function [A,ffn,numHeader,repChar,hl,fpos] = txt2mat(varargin)
 %     to skip every n-th line as suggested by Kaare 
 %   · reduced memory footprint and improved speed during good/bad line
 %     filtering by working in chunks
+% 06.60.1
+%   · fix for header line number bug reported by valere demeter
+% 06.60.2
+%   · another fix for header line number bug and read mode "line"
 %
 % --- Wish list -----------------------------------------------------------
 
@@ -799,7 +803,7 @@ if doAnalyzeFile
         disp(['* ' ffn]);
         if numel(anaFileErr)==0
             sr_display_str = '';
-            for idx = 1:numRC;
+            for idx = 1:numRC
                 sr_display_str = [sr_display_str ' »' repChar{idx} '«']; %#ok<AGROW>
             end
             disp(['* read mode: ' readMode]);
@@ -919,6 +923,15 @@ end
 
 % By definition, a line begins with its first character and ends with its
 % last termination character.
+
+
+% wip:
+%{
+function p = charpos(fn,c)
+% example: p = charpos(fn, uint8(10));
+m = memmapfile(fn);           
+p = find(m.Data==c);
+%}
 
 if hasWaitbar
     waitbar(0.01,hw,'reading file ...');
@@ -1596,7 +1609,7 @@ if strcmpi(readMode,'line') || ~isempty(errmsg)
     if arg.val.InfoLevel >= 2
         if numColon>=0
             reference = numColon;
-        elseif numColon == -1;
+        elseif numColon == -1
             reference = width_A;
         else
             reference = -numColon;
@@ -1737,6 +1750,9 @@ if numHeader > 0
     f8 = f8(posLb(numHeader+1):end);    
     numLb = numLb - numHeader;
     posLb = posLb(numHeader+1:end) - posLb(numHeader+1);
+    hasCutHeader = true;
+else
+    hasCutHeader = false;
 end
 
 %% filter lines (rows)
@@ -1910,6 +1926,13 @@ else % ~~~~~~~~~~~~~~~ a number of header lines was given as input argument
     anaNumAnalyzed = numLb;
 end
 
+% start line index to examine number of columns
+if hasCutHeader
+    idxStartLine = 1;              
+else
+    idxStartLine = numHeader+1;
+end
+
 % find out decimal separator character ('.' or ',')
 anaRepChar = {};    % Init. replacement character string
 SR_idx     = 0;     % Init. counter of the above
@@ -1919,13 +1942,13 @@ decchar    = '.';   % Init. decimal character (default)
 num_values_per_line = -num_beg_digdotdig_per_line + num_beg_numbers_per_line;
 
 % Are there commas? If yes, are they decimal commas or delimiters?
-if any( num_kom_per_line(numHeader+1:end) > 0 ) 
+if any( num_kom_per_line(idxStartLine:end) > 0 ) 
     sepchar = ',';  % preliminary take comma for delimiter
     % Decimal commas are neighboured by two numeric digits ...
     % and between two commas there has to be another separator
-    if  all(num_kom_per_line(numHeader+1:end) == num_beg_kombd_per_line(numHeader+1:end)) ... % Are all commas enclosed by numeric digits?
-        && ~any(num_beg_digdotdig_per_line(numHeader+1:end) > 0) ...   % There are no numbers with dots?
-        && ~any(idc_2kom(numHeader+1:end) > 0)                         % There is no pair of commas with no other separator inbetween?
+    if  all(num_kom_per_line(idxStartLine:end) == num_beg_kombd_per_line(idxStartLine:end)) ... % Are all commas enclosed by numeric digits?
+        && ~any(num_beg_digdotdig_per_line(idxStartLine:end) > 0) ...   % There are no numbers with dots?
+        && ~any(idc_2kom(idxStartLine:end) > 0)                         % There is no pair of commas with no other separator inbetween?
 
         decchar = ',';
         sepchar = '';
@@ -1960,7 +1983,8 @@ end
 
 num_items_per_line = num_values_per_line + num_beg_nan_per_line;
 
-anaNumColon = max(num_items_per_line(numHeader+1:end));    % proposed number of columns
+% proposed number of columns:
+anaNumColon = max(num_items_per_line(idxStartLine:end));
 
 if isempty(anaNumColon)
     anaErr = 'no numeric data found';
@@ -1969,7 +1993,7 @@ end
 
 % suggest a proper read mode depending on uniformity of the number of values per
 % line
-if numel(unique(num_items_per_line(numHeader+1:end))) > 1
+if numel(unique(num_items_per_line(idxStartLine:end))) > 1
     anaReadMode = 'line';
     anaNumColon = -anaNumColon;
 else
@@ -2660,9 +2684,10 @@ if doFindAll    % ~~~~~~~~~~~~ find all line break positions ~~~~~~~~~~~~~~
         % collect line break indices
         idcLb(lbCntr+2:lbCntr+numCrLb+1) = crPosLb;
         
-        secLbIdc(loopCntr+1) = numel(idcLb);
+        % collect indices of section end lines
+        secLbIdc(loopCntr+1) = lbCntr+numCrLb+1; % fixed in 6.60.2
         
-        idxLo = idxHi + 1;                      % start index for the following loop
+        idxLo = idxHi + 1;                       % start index for the following loop
         lbCntr = lbCntr + numCrLb;
     end % while
     

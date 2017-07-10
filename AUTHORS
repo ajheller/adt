@@ -3,13 +3,13 @@ Aaron J. Heller <heller@ai.sri.com>
 These functions were downloaded from the MATLAB File Exchange and are
 covered by the BSD-3-Clause License:
 
-  getLebedevSphere.m		author: Rob Parrish, 3/24/2010
-  rayTriangleIntersection.m	author: Jesus Mena, 2009
-  ChebyshevPoly.m		author: David Terr, Raytheon, 5-10-04
-  LegendrePoly.m		author: David Terr, Raytheon, 5-10-04
-  figtitle.m			author: Chad A. Greene, July 2013
-  ntitle.m			author: Chad A. Greene, fifth of June, 2013
-  txt2mat.m			author: Andres, 2007
+  getLebedevSphere.m		author: Rob Parrish, 3/24/2010, https://www.mathworks.com/matlabcentral/fileexchange/27097-getlebedevsphere
+  rayTriangleIntersection.m	author: Jesus Mena, 2009, https://www.mathworks.com/matlabcentral/fileexchange/25058-ray-triangle-intersection
+  ChebyshevPoly.m		author: David Terr, Raytheon, 5-10-04, https://www.mathworks.com/matlabcentral/fileexchange/4913-chebyshevpoly-m
+  LegendrePoly.m		author: David Terr, Raytheon, 5-10-04, https://www.mathworks.com/matlabcentral/fileexchange/4890-legendrepoly
+  figtitle.m			author: Chad A. Greene, July 2013, https://www.mathworks.com/matlabcentral/fileexchange/42667-figtitle
+  ntitle.m			author: Chad A. Greene, fifth of June, 2013, https://www.mathworks.com/matlabcentral/fileexchange/42114-ntitle
+  txt2mat.m			author: Andres, 2017, https://www.mathworks.com/matlabcentral/fileexchange/18430-txt2mat
 
 The spherical designs were downloaded from 
   http://neilsloane.com/sphdesigns/
