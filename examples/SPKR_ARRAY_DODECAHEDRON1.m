@@ -1,5 +1,5 @@
 function [ val ] = SPKR_ARRAY_DODECAHEDRON1()
-    %ARRAY_DODECAHEDRON1 Furse-Malham Dodecahedron1
+    %ARRAY_DODECAHEDRON1 Furse-Malham 12-Speaker Dodecahedron1
     %
     % see http://www.muse.demon.co.uk/ref/speakers.html
     % Dodecahedron1

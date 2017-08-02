@@ -13,6 +13,8 @@ function run_dec_auro3d(r, variant)
     
     %% speaker array definition
     
+    % https://www.auro-3d.com/wp-content/uploads/documents/Auro-3D-Home-Theater-Setup-Guidelines_lores.pdf
+    
     % radius
     if ~exist('r','var') || isempty(r), r = 6; end   % feet
     if ~exist('variant','var'), variant = '10.1'; end
