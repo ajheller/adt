@@ -65,12 +65,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     ch_gammas = Gamma_max_rE(C.sh_l+1);
     E_max_rE = ch_gammas * ch_gammas';
     
-    switch type
+    % see Appendix B of [4] for these formulas
+    switch lower(type)
         case {'energy', 1}
-            L = length(S.x);
-            g0_max_rE = sqrt( L / E_max_rE );
+            N = length(S.x);
+            g0_max_rE = sqrt( N / E_max_rE );
         case {'rms', 2}
-            g0_max_rE = sqrt( numel(m) / E_max_rE );
+            N = length(C.channels);
+            g0_max_rE = sqrt( N / E_max_rE );
         case {'amp', 3}
             g0_max_rE = 1;
         otherwise
