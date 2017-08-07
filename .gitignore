@@ -6,5 +6,7 @@
 *.zip
 *-svg
 *~
+#*
 decoders/*
 local/*
+data/thrive*
