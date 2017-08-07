@@ -13,7 +13,7 @@ else
     S = SPKR_ARRAY_CCRMA_LISTENING_ROOM('dome');
     %S = speakers_brh_spring2017;
     C = ambi_channel_definitions(3,3,[],'acn', 'n3d');
-    [D, S, M]= ambi_run_allrad(S,C,[0,0,-1],false);
+    [D, S, M]= ambi_run_allrad(S,C,[0,0,-1]);
     
     test_dirs = load(fullfile(ambi_dir('data'), ...
         'Design_5200_100_random.mat'));
@@ -31,6 +31,6 @@ x = ambi_optimize_matrix2(M.lf, C, S, test_dirs);
 %shelf_gains = M.hf \ M.lf
 %shelf_diag = diag(shelf_gains)
 
-ambi_plot_rE(S,[],x,C)
+ambi_plot_rE(S,[],x,C, 'optimized')
 %%
-ambi_plot_rE(S,[],M.hf,C)
+ambi_plot_rE(S,[],M.hf,C, 'allrad hf')
