@@ -11,6 +11,8 @@ function [ outdir ] = ambi_dir( dir_name, create )
             outdir = fullfile('..','python');
         case 'matlab'
             outdir = fullfile('..','matlab');
+        case 'local'
+            outdir = fullfile('..','local');
     end
     
     if ~exist(outdir,'dir')
