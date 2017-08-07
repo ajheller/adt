@@ -115,6 +115,12 @@ function [ M, D ] = ambdec2mat( configpath )
             D.decoder_type = D.type;
     end
     
+    %% infer h and v order from channel mask
+    persistent ch_mask 
+    if isempty(ch_mask)
+        ch_mask = build_channel_mask_table(3, 'HV');
+    end
+    
     switch D.version
         case {1,2}
             warning('untested ambdec file version: %d', D.version);
@@ -124,7 +130,11 @@ function [ M, D ] = ambdec2mat( configpath )
         case 3
             % version 3 uses ACN order
             D.coeff_order = 'ACN';
-            % todo fill in H and V orders from channel mask
+            % fill in H and V orders from channel mask
+            D.hor_order = full(ch_mask.h(D.chan_mask));
+            D.ver_order = full(ch_mask.v(D.chan_mask));
+        otherwise
+            error('Unknown AmbDec file version %d', D.version);
     end
     
     

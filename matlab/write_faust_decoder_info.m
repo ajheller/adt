@@ -1,6 +1,9 @@
 function [] = write_faust_decoder_info(fid, filename, S, C, D)
     fprintf(fid, '\n//------- decoder information -------');
     fprintf(fid, '\n// decoder file = %s', filename);
+    if isfield(D, 'description')
+        fprintf(fid, '\n// description = %s', D.description);
+    end  
     fprintf(fid, '\n// speaker array name = %s', S.name);
     fprintf(fid, '\n// horizontal order   = %d', C.h_order);
     fprintf(fid, '\n// vertical order     = %d', C.v_order);
