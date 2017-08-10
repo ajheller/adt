@@ -53,26 +53,30 @@ gain(c) = R(c) with {
 A2F_matrix(n,m) = par(i,n,_) <: par(i,m,gain(A2F(i)):>_);
 F2A_matrix(n,m) = par(i,n,_) <: par(i,m,gain(F2A(i)):>_);
 
+order_in(0) = (_,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
 order_in(1) = (_,_,_,_,0,0,0,0,0,0,0,0,0,0,0,0);
 order_in(2) = (_,_,_,_,_,_,_,_,_,0,0,0,0,0,0,0);
 order_in(3) = (_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_);
 
+order_out(0) = (_,!,!,!,!,!,!,!,!,!,!,!,!,!,!,!);
 order_out(1) = (_,_,_,_,!,!,!,!,!,!,!,!,!,!,!,!);
 order_out(2) = (_,_,_,_,_,_,_,_,_,!,!,!,!,!,!,!);
 order_out(3) = (_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_);
 
-//process = order_in(ambi_order):F2A_matrix(n_inputs, n_outputs):order_out(ambi_order);
-process = order_in(ambi_order):A2F_matrix(n_inputs, n_outputs):order_out(ambi_order);
+n_inputs = 16;
+n_outputs = 16;
+
+fuma2ambix(ambi_order) = order_in(ambi_order):F2A_matrix(n_inputs, n_outputs):order_out(ambi_order);
+ambix2fuma(ambi_order) = order_in(ambi_order):A2F_matrix(n_inputs, n_outputs):order_out(ambi_order);
+
+process = ambix2fuma(ambi_order);
 
 // ==== no user servicible parts above here =====
 
-declare name		"ambix2fuma";
+declare name		"ambix2fumaORDER";
 //declare name		"fuma2ambix";
 
-ambi_order = 3;
-
-n_inputs = 16;
-n_outputs = 16;
+ambi_order = ORDER;
 
 A2F(00) = (0.7071067812,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0);
 A2F(01) = (           0,            0,            0,            1,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0);
