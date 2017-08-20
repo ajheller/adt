@@ -7,7 +7,7 @@ function [ output_args ] = run_brh_spring2017( input_args )
     S = speakers_brh_spring2017();
     
     %D = ambi_run_SSF(S,C,[],[],[],[],[],[])
-    D = ambi_run_allrad(S,C, [], [], true)
+    D = ambi_run_allrad(S, C, [0,0,-1], [], true)
     
 end
 
