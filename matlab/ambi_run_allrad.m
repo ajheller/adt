@@ -1,4 +1,5 @@
-function [D, S, M, C, out_path] = ambi_run_allrad( S, ambi_order, imag_spkrs, ...
+function [D, S, M, C, out_path] = ...
+        ambi_run_allrad( S, ambi_order, imag_spkrs, ...
         out_path, do_plots, scheme )
     %AMBI_RUN_ALLRAD ambisonic decoder using hybrid ambi/vbap scheme
     %   top-level function to design a decoder using Zotter/Framk AllRAD hybrid
@@ -50,19 +51,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     % $Id$
     
     %% fill in defaults
-    if ~exist('S','var')
+    if ~exist('S','var') || isempty(S)
         S = SPKR_ARRAY_CCRMA_LISTENING_ROOM(4);
-    end;
+    end
     
     if ~exist('ambi_order','var') || isempty(ambi_order)
         ambi_order = [3,3];
-    end;
+    end
     
-    if ~exist('imag_spkrs','var')
-        imag_spkrs = [0 0 -0.5];
-    end;
+    if ~exist('imag_spkrs','var') || isempty(imag_spkrs)
+        imag_spkrs = [0 0 -1];
+    end
     
-    if ~exist('out_path','var')
+    if ~exist('out_path','var') || isempty(out_path)
         out_path = [];
     end
     
