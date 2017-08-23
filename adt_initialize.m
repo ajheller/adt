@@ -2,7 +2,9 @@
 
 global adt
 
-adt.install_dir = mfilename('fullpath');
+[install_dir, ~, ~ ] = fileparts(mfilename('fullpath'));
+
+adt.install_dir = install_dir;
 adt.version = ver();
 
 adt.do_plots = ~inOctave();
@@ -11,12 +13,10 @@ adt.channel_normalization = [];
 adt.mixed_order_scheme = [];
 adt.decoder_dir = [];
 
-[pathstr, name, ext] = fileparts(adt.install_dir);
-
-addpath(fullfile(pathstr, 'matlab'));
-addpath(fullfile(pathstr, 'examples'));
-addpath(fullfile(pathstr, 'data'));
-addpath(fullfile(pathstr, 'local'));
+addpath(fullfile(install_dir, 'matlab'));
+addpath(fullfile(install_dir, 'examples'));
+addpath(fullfile(install_dir, 'data'));
+addpath(fullfile(install_dir, 'local'));
 
 if exist('local_defaults', 'file')
     local_defaults();
