@@ -96,6 +96,20 @@ function [] = write_mk_ambix_config( filename, D, S, M, C )
     end
     fprintf(fid, '#END\n');
     
+    %% Delay for each speaker
+    r_max = max(S.r(:))
+    r_diff = r_max - S.r(:);
+    t_diff = 1000*r_diff/340; % meters/sec
+    s_diff48 = r_diff/340 * 48000
+    fprintf(fid, ['\n## speaker delays needed in msec and samples ' ...
+                  'at 48 and 96 ks/sec\n']);
+    for i = 1:length(S.id)
+        fprintf(fid, '# %d %f %d %d\n', i, ...
+                r_diff(i), round(s_diff48(i)), round(s_diff48(i)*2));
+                
+    end
+    fprintf(fid, '/n');
+    
     %% HRTF
     % leave in as place holder, insert speaker HRTFs here
     fprintf(fid, [ ...
