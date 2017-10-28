@@ -13,8 +13,8 @@ function [ out ] = nfc_init( Fs, o, rd1, rd2, g )
     switch o
         case 1
             roots = [1];
-            [x1_d1,g2] = nfc_coeffs1(w2,roots);
-            g = g / g2;
+            [x1_d1,g1] = nfc_coeffs1(w2,roots);
+            g = g / g1;
             out = [g, x1_d1];
             
         case 2
@@ -59,10 +59,25 @@ function [ out ] = nfc_init( Fs, o, rd1, rd2, g )
             g = g / g2;
             
             [x5_d5,g1] = nfc_coeffs1(w2, roots(5));
+            g = g / g1;
             
             x5_g = g;
             
             out = [x5_g, x5_d1,x5_d2,x5_d3,x5_d4,x5_d5] ;
+        case 6
+            [p,f,r] = BesselPoly(6);
+            x6_d = zeros(1, 2*length(f));
+            
+            for i = 1:length(f)
+                roots = f{i};
+                i1 = 2*(i-1)+1;
+                i2 = i1 + 1;
+                [x6_d(i1), x6_d(i2), g2] = nfc_coeffs2(w2, roots(2:3));
+                g = g / g2;
+            end
+            
+            out = [g, x6_d];
+            
     end
     
 end

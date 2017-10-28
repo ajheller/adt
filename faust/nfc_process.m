@@ -100,6 +100,27 @@ function [ out ] = nfc_process( o, g, d, in, reset)
                 
                 out(i) = x;
             end
+        case 6 % sixth order NFC
+            for i = 1:length(in)
+                x = g * in(i);
+                
+                dx = d(1)*z(1) + d(2)*z(2);
+                x = x - dx + 1e-30;
+                z(2) = z(2) + z(1);
+                z(1) = z(1) + x;
+                
+                dx = d(3)*z(3) + d(4)*z(4);
+                x = x - dx;
+                z(4) = z(4) + z(3);
+                z(3) = z(3) + x;
+                
+                dx = d(5)*z(5) + d(6)*z(6);
+                x = x - dx;
+                z(6) = z(6) + z(5);
+                z(5) = z(5) + x;
+                
+                out(i) = x;
+            end
             
     end
 end
