@@ -47,7 +47,7 @@ function [ x ] = ambi_optimize_matrix2( M, C, S, test_dirs )
         fx = compute_fom(x);
         
         % zero out small coeficients 
-        small = x > 0 & x < (max(x(:))/1000);
+        small = abs(x) > 0 & abs(x) < (max(x(:))/1000);
         fprintf(' #small = %d\n', sum(small(:)));
         if ~any(small(:))
             break;
@@ -99,18 +99,22 @@ function [ x ] = ambi_optimize_matrix2( M, C, S, test_dirs )
         rE.rT = rE.uT .* rE.r;
         
         CE = sum((1 - E).^2, 2) ./ w_sum;
-        CL = sum((1 - rE.rL).^2, 2) ./ w_sum;
-        CT = sum((rE.rT.^2), 2) ./ w_sum;
+        CL = sum((0.9062 - rE.rL).^2, 2) ./ w_sum;
+        CT = sum(rE.rT, 2) ./ w_sum;
+        
+        cE = 1000; 
+        cL = 10000; 
+        cT = 1000;
+        
+        fom = cE*CE + cL*CL + cT*CT;
         
         % prints during numerical execution, but not symbolic
         if size(M,1) > 1
             fprintf('rE mean=%d min=%d max=%d\n',...
                 mean(rE.r), min(rE.r), max(rE.r));
+            fprintf('%d %d %d %d\n', fom, cE*CE, cL*CL, cT*CT)
         end
         
-        cE = 4000; cL = 1000; cT = 1000;
-        
-        fom = cE*CE + cL*CL + cT*CT;
     end
     
 end
