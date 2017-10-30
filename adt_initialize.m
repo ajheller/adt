@@ -3,13 +3,13 @@
 global adt
 
 [install_dir, ~, ~ ] = fileparts(mfilename('fullpath'));
+adt.install_dir = install_dir;
+
 addpath(install_dir, 'matlab');
 for d = {'examples', 'data', 'local'}
     addpath(ambi_dir(d{1}));
 end
 
-
-adt.install_dir = install_dir;
 adt.matlab_version = ver();
 adt.version = '1.2';
 
@@ -19,7 +19,8 @@ adt.channel_normalization = 'sn3d';
 adt.mixed_order_scheme = 'HV';
 adt.decoder_dir = ambi_dir('decoders');
 
-if exist('local_defaults', 'file')
+if exist('adt_initialize_local.m', 'file')
+    fprintf('\nRunning local initializations.\n')
     adt_initialize_local();
 end
 

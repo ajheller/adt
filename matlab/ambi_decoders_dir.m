@@ -3,7 +3,13 @@ function [ outdir ] = ambi_decoders_dir( create )
     %   create if true create the directory, else warn
     %   Edit this file to change where decoders are written
     
-    outdir = fullfile('..','decoders');
+    global adt
+    
+    if isfield(adt, 'decoder_dir') && ~isempty(adt.decoder_dir)
+        outdir = adt.decoder_dir;
+    else
+        outdir = fullfile('..','decoders');
+    end
     
     if ~exist(outdir,'dir')
         if create
