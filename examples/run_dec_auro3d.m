@@ -29,13 +29,17 @@ function run_dec_auro3d(r, variant)
         hz = hz/2;
     end
     
+    
+    
     switch variant
+      case '8.0'
+        case '9.1'
         case '10.1'
             S = ambi_spkr_array(...
                 ... % array name
                 'Aura3D_10_1', ...
                 ... % coordindate codes, unit codes
-                'ARZ', 'DMM', ...
+                'ARZ', 'DFF', ...
                 ... % speaker name, [azimuth, radius, elevation]
                 ... % 'Ear Level'  ITU 5.1
                 'L',  [  30, r, z ], ...
@@ -51,6 +55,12 @@ function run_dec_auro3d(r, variant)
                 ... % 'VOG'     Aura 3D 10.1
                 'VOG', [   0, 0, hz]...
                 );
+      case '11.1'
+      case '11.1 (7+4)'
+      case '13.1'
+        
+      otherwise
+        error('unknown Auro configuration: %s', variant)
         
     end
     
