@@ -253,33 +253,4 @@ function f = N2D_to_SN2D(m)
     f(1) = 1;
 end
 
-function names = ambi_channel_names(sh, letter_limit)
-    
-    if ~exist('letter_limit', 'var') || isempty(letter_limit)
-        letter_limit = 3;
-    end
-    
-    if letter_limit > 3
-        warning('No letter names above 3, using numbers');
-        letter_limit = 3;
-    end
-    fuma_ch_names = {...
-        'W',...
-        'Y', 'Z', 'X', ...
-        'V', 'T', 'R', 'S', 'U', ...
-        'Q', 'O', 'M', 'K', 'L', 'N', 'P'};
-    sc = {'S','C','C'};
-    
-    acn = ambi_ACN(sh.l, sh.m);
-    names = cell(size(acn));
-    
-    names(sh.l<=letter_limit) = fuma_ch_names(acn(sh.l<=letter_limit)+1);
-    
-    for i = acn(sh.l>letter_limit)
-        names{acn==i} = [...
-            num2str(sh.l(acn==i)), ...
-            num2str(abs(sh.m(acn==i))), ...
-            sc{sign(sh.m(acn==i))+2} ];
-    end
-    
-end
+
