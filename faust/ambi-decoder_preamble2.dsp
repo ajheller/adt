@@ -4,7 +4,7 @@
 //------------------------------------------------------------------------------
 
 //declare name		"Fill in name in configuration section below";
-declare version 	"1.1";
+declare version 	"1.2";
 declare author 		"AmbisonicDecoderToolkit";
 declare license 	"BSD 3-Clause License";
 declare copyright	"(c) Aaron J. Heller 2013";
@@ -45,6 +45,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   Author: Aaron J. Heller <heller@ai.sri.com>
   $Id$
 */
+
+// v 1.2, 28-Oct-2017 ajh
+//  . add 6th-order NFC filters
+//  . fixed error in speaker_chain and speaker_chain2, where speaker 
+//    distance was being indexed by order, not speaker number
 
 // v 1.1 remove dependancies on Faust Libraries, 23-Nov-2016 ajh
 //   m = library("math.lib");
@@ -277,6 +282,46 @@ nfc5(r,gain) = svf2(g,d1,d2):svf2(1.0,d3,d4):svf1(1.0,d5)
    g = gain/(g4*g3*g2);
  };
 
+nfc6(r,gain) = svf2(g,d11,d12):svf2(1.0,d21,d22):svf2(1.0,d31,d32)
+with {
+   omega = c/(float(r)*SR);
+
+   r1 = omega/2.0;
+   r2 = r1 * r1;
+
+   // reverse Bessel Poly 6:
+   //   1          21         210        1260        4725       10395       10395
+   // factors:
+   //   1.000000000000000   5.031864495621642  26.514025344067996
+   //   1.000000000000000   7.471416712651683  20.852823177396761
+   //   1.000000000000000   8.496718791726696  18.801130589570320
+
+
+   // 1.000000000000000   5.031864495621642  26.514025344067996
+   b11 =  5.031864495621642 * r1;
+   b12 = 26.514025344067996 * r2;         
+   g1 = 1.0 + b11 + b12;
+   d11 = 0.0 - (2.0 * b11 + 4.0 * b12) / g1;
+   d12 = 0.0 - (4.0 * b12) / g1;
+
+   // 1.000000000000000   7.471416712651683  20.852823177396761
+   b21 =  7.471416712651683 * r1;
+   b22 = 20.852823177396761 * r2;         
+   g2 = 1.0 + b21 + b22;
+   d21 = 0.0 - (2.0 * b21 + 4.0 * b22) / g2;
+   d22 = 0.0 - (4.0 * b22) / g2;
+
+   // 1.000000000000000   8.496718791726696  18.801130589570320
+   b31 =  8.496718791726696 * r1;
+   b32 = 18.801130589570320 * r2;         
+   g3 = 1.0 + b31 + b32;
+   d31 = 0.0 - (2.0 * b31 + 4.0 * b32) / g3;
+   d32 = 0.0 - (4.0 * b32) / g3;
+
+   g = gain/(g3*g2*g1);
+};
+
+
 // ---- End NFC filters ----
 
 nfc(0,r,g) = gain(g);
@@ -285,6 +330,7 @@ nfc(2,r,g) = nfc2(r,g);
 nfc(3,r,g) = nfc3(r,g);
 nfc(4,r,g) = nfc4(r,g);
 nfc(5,r,g) = nfc5(r,g);
+nfc(6,r,g) = nfc6(r,g);
 
 // null NFC filters to allow very high order decoders. FIXME!
 nfc(o,r,g) = gain(g);
@@ -343,7 +389,17 @@ deinterleave(n,span) = par(i,n,_) <: par(i,span, par(j,n,gate(%(j,span)==i)));
 
 
 // 1 band speaker chain
-speaker_chain(i) = gain(s(i,0)) <: par(i,no,gate_bus(i,co):>nfc_out(nfc_output,i,m.take(i+1,rs),1.0)):>_;
+speaker_chain(ispkr) = gain(s(ispkr,0))  // decoder matrix gains
+		     // iterate over orders, select each order from matrix
+		     <: par(jord,no,gate_bus(jord,co)
+		            // sum and apply NFC filter for that order
+			    // at the speaker distance
+		            :> nfc_out(nfc_output,jord,m.take(ispkr+1,rs),1.0))
+		     // sum the orders
+	             :>_;
+
+// 1 band speaker chain -- bad definition
+// speaker_chain(i) = gain(s(i,0)) <: par(i,no,gate_bus(i,co):>nfc_out(nfc_output,i,m.take(i+1,rs),1.0)):>_;
 
 // near field correction at input, nfc_input = 1
 nfc_input_bus(nc) = par(i,nc, nfc_inp(nfc_input, m.take(i+1,co), r_bar, 1.0));
@@ -387,9 +443,10 @@ decoder(3,nc,ns) = bus(nc)
                    : delay_level(rs)
 ; 
 // 2 band speaker chain for vienna decoder
+// i is speaker, j is order
 speaker_chain2(i,nc) = gain(s(i,0)), gain(s(i,1))
                        :> bus(nc)
-                       <: par(i,no,gate_bus(i,co):>nfc_out(nfc_output,i,m.take(i+1,rs),1.0))
+                       <: par(j,no,gate_bus(j,co):>nfc_out(nfc_output,j,m.take(i+1,rs),1.0))
                        :>_ ;
 
 //process = speaker_chain2(1,16); // test

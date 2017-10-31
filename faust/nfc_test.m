@@ -73,7 +73,7 @@ hold off
 
 %% plot frequency response for different sample rates (should be identical)
 
-close all;
+%close all;
 clear all;
 
 Fs_r = [44100,48000,96000,192000];
@@ -86,7 +86,7 @@ for f = 1:4
     
     out = zeros(Fs,5);
     
-    for o = 1:5
+    for o = 1:6
         nfc = nfc_init(Fs, o , 0.0, r, 1);
         out(:,o) = nfc_process(o, nfc(1), nfc(2:end), in, true);
     end
@@ -125,7 +125,7 @@ for f = 1:4
     
     out = zeros(Fs,5);
     
-    for o = 1:5
+    for o = 1:6
         nfc = nfc_init(Fs, o , 0.0, r, 1);
         out(:,o) = nfc_process(o, nfc(1), nfc(2:end), in, true);
     end
@@ -147,6 +147,6 @@ for f = 1:4
     xlabel('Frequency (Hz)', 'FontSize', 14);
     grid on
     
-    legend({'order 1', 'order 2', 'order 3', 'order 4', 'order 5'});
+    legend({'order 1', 'order 2', 'order 3', 'order 4', 'order 5', 'order 6'});
 end
 

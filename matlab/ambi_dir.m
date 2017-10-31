@@ -1,22 +1,30 @@
 function [ outdir ] = ambi_dir( dir_name, create )
     
-    if ~exist('create', 'var') || isempty(create)
-        create = true;
+    if ~exist('create', 'var')
+        create = false;
+    end
+    
+    global adt
+    
+    if isfield(adt, 'install_dir')
+        install_dir = adt.install_dir;
+    else
+        install_dir = '..';
     end
     
     switch dir_name
         case 'decoders'
-            outdir = fullfile('..','decoders');
+            outdir = fullfile(install_dir,'decoders');
         case 'data'
-            outdir = fullfile('..','data');
+            outdir = fullfile(install_dir,'data');
         case 'examples'
-            outdir = fullfile('..','examples');
+            outdir = fullfile(install_dir,'examples');
         case 'python'
-            outdir = fullfile('..','python');
+            outdir = fullfile(install_dir,'python');
         case 'matlab'
-            outdir = fullfile('..','matlab');
+            outdir = fullfile(install_dir,'matlab');
         case 'local'
-            outdir = fullfile('..','local');
+            outdir = fullfile(install_dir,'local');
     end
     
     if ~exist(outdir,'dir')

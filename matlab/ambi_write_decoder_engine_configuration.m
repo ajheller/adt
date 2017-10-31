@@ -1,16 +1,25 @@
-function [M,D,name,out_path] = ambi_write_decoder_engine_configuration(S,C,M_mm,D,Gamma,name,out_path)
+function [M,D,name,out_path] = ...
+        ambi_write_decoder_engine_configuration(...
+        S,C,M_mm,D,Gamma,name,out_path)
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
     %% setup decoder config
     
-    if ~exist('name','var') || isempty(name) 
-        name = D.description;
+    if false
+        % not ready for prime time
+        set_defaults(...
+            'name', D.description, ...
+            'Gamma', ones(size(0:max(C.v_order,C.h_order))) ...
+            );
+    else
+        if ~exist('name','var') || isempty(name)
+            name = D.description;
+        end
+        
+        if ~exist('Gamma', 'var') || isempty(Gamma)
+            Gamma = ones(size(0:max(C.v_order,C.h_order)));
+        end
     end
-    
-    if ~exist('Gamma', 'var') || isempty(Gamma)
-        Gamma = ones(size(0:max(C.v_order,C.h_order)));
-    end
-    
     switch D.decoder_type
         case { 2, 3 }
             D.freq_bands = 2;
