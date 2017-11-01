@@ -16,10 +16,10 @@ function [ C ] = ambi_channel_definitions( h_order, v_order, ...
 % NOTE:
 % Ambisonics traditionally calls degree "order", and order "channel". A&S
 % [1], Mathematica, and MATLAB use n for degree and m for order. Daniel [2]
-% and Malham [3] use m for degree, and n for order [2]. Halham also uses
+% and Malham [3] use m for degree, and n for order. Malham also uses
 % \varsigma to indicate cosine (=1) or sine(=-1) for the sectoral
 % component. The 2011 AmbiX proposal [4] uses n,m, whereas the earlier one
-% [5] and Chapman's website [6] use l,m. 
+% [5], Chapman's website [6], and Wikipedia [7] use l,m. 
 %
 % References:
 %
@@ -44,6 +44,10 @@ function [ C ] = ambi_channel_definitions( h_order, v_order, ...
 % Ambisonics Symposium, Graz, 2009.
 %
 % [6] M. Chapman, "The Ambisonics Association," http://ambisonics.ch
+%
+% [7] Wikipedia contributors. "Spherical harmonics." Wikipedia, The Free 
+% Encyclopedia. Wikipedia, The Free Encyclopedia, 11 Oct. 2017. Web. 
+% 1 Nov. 2017.
 
     %{
 This file is part of the Ambisonic Decoder Toolbox (ADT).
