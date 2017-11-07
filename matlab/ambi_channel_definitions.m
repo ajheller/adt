@@ -20,6 +20,8 @@ function [ C ] = ambi_channel_definitions( h_order, v_order, ...
 % \varsigma to indicate cosine (=1) or sine(=-1) for the sectoral
 % component. The 2011 AmbiX proposal [4] uses n,m, whereas the earlier one
 % [5], Chapman's website [6], and Wikipedia [7] use l,m. 
+% 
+% This toolbox uses l for degree and m for order.
 %
 % References:
 %
