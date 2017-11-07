@@ -9,25 +9,36 @@ function [ p, f, r ] = BesselPoly( mm )
     % f is a cell array of the factors
     % r the array of the roots
     %
-    % See Sec 3.2 of [1] for how this applies to Ambisonic near-field
-    % compensation (NFC) filters.  
+    % See [1] for a discussion of who Bessel polynomials occur in the 
+    % theory of traveling spherical waves and their relation to spherical
+    % Bessel functions, which are the range-dependant term of the Fourier-
+    % Bessel expansion of plane waves.
+    %
+    % See Sec 3.2 of [2] for how this applies to Ambisonic near-field
+    % compensation (NFC) filters.
+    
     % NOTE:
     % There is an error in Daniel's definition of the reverse Bessel
     % polynomial in Eqn 24, resulting in roots that are twice the
-    % correct value.  The definitino here is correct.  This has been
+    % correct value.  The definition here is correct.  This has been
     % confirmed with Daniel.
-    % 
     %
-    % [1]   J. Daniel, "Spatial Sound Encoding Including Near Field Effect: 
+    %
+    % [1]   H. L. Krall and O. Frink, "A New Class of Orthogonal
+    %       Polynomials: The Bessel Polynomials," Transactions of the 
+    %       American Mathematical Society, vol. 65, no. 1, pp. 100?115,
+    %       Jan. 1949.
+    %
+    % [2]   J. Daniel, "Spatial Sound Encoding Including Near Field Effect:
     %       Introducing Distance Coding Filters and a Viable, New Ambisonic
-    %       Format," Preprints 23rd AES International Conference, 
+    %       Format," Preprints 23rd AES International Conference,
     %       Copenhagen, 2003. (see note above)
-    %    
-    % [2]   Weisstein, Eric W. "Bessel Polynomial." From MathWorld--A 
-    %       Wolfram Web Resource. 
+    %
+    % [3]   Weisstein, Eric W. "Bessel Polynomial." From MathWorld--A
+    %       Wolfram Web Resource.
     %       http://mathworld.wolfram.com/BesselPolynomial.html
     
-        %{
+    %{
 This file is part of the Ambisonic Decoder Toolbox (ADT).
 Copyright (C) 2013  Aaron J. Heller
 
@@ -62,21 +73,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     r = roots(p);
     
     %% construct the set of irreducable polynomial factors over the reals
-    f = {};
-    i = 1;
-    j = 1;
-    while i <= length(r)
-        if isreal(r(i))
-            ii = i;
-            i = i + 1;
-        else
-            ii = i:(i+1);
-            i = i + 2;
-        end
-        f{j} = poly(r(ii));
-        j = j + 1;
-    end
+    %   since the coefficients of the polynomial are real (in fact
+    %   integers), the roots are either real or appear in complex conjugate
+    %   pairs. So... the irreduciable polynomial factors will be first
+    %   degree for the real roots and quadratic for complex roots.
     
+    % pick out the real and complex roots with positive imaginary parts.
+    
+    % real roots
+    real_root_index = find( imag(r)==0 );
+    
+    % complex roots with positive imaginary components
+    complex_roots_index = find( imag(r)>0 );
+    
+    f = {};
+    % add the quadratic factors to f
+    for i = complex_roots_index(:).' % make sure it is a row vector
+        f = [f, poly([r(i), conj(r(i))])];
+    end
+    % add the first-degree factors to f
+    for i = real_root_index(:).' % make sure it is a row vector
+        f = [f, poly(r(i))];
+    end  
 end
 
 function a = bessel_coeff(m,i)
