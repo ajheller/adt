@@ -9,7 +9,7 @@ function [ p, f, r ] = BesselPoly( mm )
     % f is a cell array of the factors
     % r the array of the roots
     %
-    % See [1] for a discussion of who Bessel polynomials occur in the 
+    % See [1] for a discussion of how Bessel polynomials occur in the 
     % theory of traveling spherical waves and their relation to spherical
     % Bessel functions, which are the range-dependant term of the Fourier-
     % Bessel expansion of plane waves.
