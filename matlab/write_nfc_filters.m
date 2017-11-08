@@ -3,7 +3,7 @@ function [] = write_nfc_filters(max_degree)
     %   Detailed explanation goes here
     
     if ~exist('max_degree', 'var') || isempty(max_degree)
-        max_degree = 10;
+        max_degree = 25;
     end
     for l = 1:max_degree
         [p,f,r] = BesselPoly(l);
