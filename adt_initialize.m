@@ -22,7 +22,7 @@ adt.channel_name_format = '%d.%d%c';
 
 if exist('adt_initialize_local.m', 'file')
     fprintf('\nRunning local initializations.\n')
-    adt_initialize_local();
+    adt_initialize_local; % octave gets an error if () here.
 end
 
 clear d install_dir
