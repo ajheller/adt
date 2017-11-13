@@ -2,7 +2,11 @@ function [ p, f, r ] = BesselPoly( mm )
     %BESSEL_POLY Construct the bessel polynomial and factor it into irreducable polynomials over the reals.
     %
     % mm is the order or set of orders
-    %  (Note: MATLAB's root function is good to about 40th order)
+    %  Note: MATLAB's root function is good to about 40th degree, but the 
+    %  Bessel polynomial is ill-conditioned by the mid-20s. We check by
+    %  evaluating the polynomial at the calculated roots and reporting the
+    %  absolute and relative errors and issue a warning if the relative
+    %  error is greater than eps('single').
     %
     % p is the polynomial in MATLAB representation (array of coefficients
     %   in increasing order)
@@ -40,7 +44,7 @@ function [ p, f, r ] = BesselPoly( mm )
     
     %{
 This file is part of the Ambisonic Decoder Toolbox (ADT).
-Copyright (C) 2013  Aaron J. Heller
+Copyright (C) 2013, 2017  Aaron J. Heller
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as
@@ -56,11 +60,6 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %}
     
-    %% argument checking
-    if any(mm > 40)
-        warning('Results may not be accurate for higher than 24th order')
-    end
-    
     %% build the polynomial
     p = [];
     for m = mm
@@ -72,11 +71,24 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %% find the roots
     r = roots(p);
     
+    %% check the roots
+    v = polyval(p, r);
+    abs_error = max(abs(v(:)));
+    % max/min is the condition number of the matrix
+    rel_error = abs_error/(max(p)/min(p)); 
+    
+    if rel_error > eps('single')
+        warning('excessive error %d', rel_error);
+    end
+    fprintf('max error absolute = %d, relative = %d\n', ...
+        max(abs(v(:))), rel_error);
+    
     %% construct the set of irreducable polynomial factors over the reals
     %   since the coefficients of the polynomial are real (in fact
-    %   integers), the roots are either real or appear in complex conjugate
-    %   pairs. So... the irreduciable polynomial factors will be first
-    %   degree for the real roots and quadratic for complex roots.
+    %   integers), by the fundamental theorem of algebra, the roots are
+    %   either real or appear in complex conjugate pairs. So... the
+    %   irreduciable polynomial factors will be first degree for the real
+    %   roots and quadratic for complex roots.
     
     % pick out the real and complex roots with positive imaginary parts.
     
