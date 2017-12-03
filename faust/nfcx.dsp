@@ -271,7 +271,7 @@ svf2(g,d1,d2) = _ : *(g) : (((_,_,_):> _ <: +~_, _ ) ~ *(d1) : +~_, _) ~ *(d2) :
 
 nfc1x(radius,a1) = svf1(g,d1) // r in meters
   with {
-    omega = c/(float(radius)*SR);
+    omega = c/(float(radius)*SR);  //  (m/s /( m * samp/sec) = m/sec * 1/m * sec/samp) = 1/samp 
     r = omega/2.0;
 
     b1 = a1 * r;
