@@ -97,15 +97,16 @@ function [] = write_mk_ambix_config( filename, D, S, M, C )
     fprintf(fid, '#END\n');
     
     %% Delay for each speaker
-    r_max = max(S.r(:))
-    r_diff = r_max - S.r(:);
-    t_diff = 1000*r_diff/340; % meters/sec
-    s_diff48 = r_diff/340 * 48000
+    c = 340;  % speed of sound in meters/sec
+    r_max = max(S.r(:));  % meters
+    r_diff = r_max - S.r(:);  % meters
+    t_diff = 1000*r_diff/c; % milliseconds
+    s_diff48k = t_diff * 48; % samples at 48k samples/sec
     fprintf(fid, ['\n## speaker delays needed in msec and samples ' ...
                   'at 48 and 96 ks/sec\n']);
     for i = 1:length(S.id)
         fprintf(fid, '# %d %f %d %d\n', i, ...
-                r_diff(i), round(s_diff48(i)), round(s_diff48(i)*2));
+                t_diff(i), round(s_diff48k(i)), round(s_diff48k(i)*2));
                 
     end
     fprintf(fid, '/n');
