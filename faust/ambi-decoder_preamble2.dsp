@@ -172,6 +172,8 @@ c = 331.3 * sqrt(1.0 + (temp_celcius/273.15)); // speed of sound m/s
 // [3] F. Adriaensen, “Near Field filters for Higher Order
 //     Ambisonics,” Jul. 2006.
 // [4] J. O. Smith, “Digital State-Variable Filters,” CCRMA, May 2013.
+//
+// [5] "A Filter Primer", https://www.maximintegrated.com/en/app-notes/index.mvp/id/733
 
 // first and second order state variable filters see [4]
 //   FIXME FIXME this code needs to be refactored, so that the roots are 
