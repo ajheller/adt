@@ -1,4 +1,9 @@
-function [ret] = interactive
+function [ret] = interactive(reset)
+    
+    % defaults
+    if ~exist('reset', 'var') || isempty(reset)
+        reset = false;
+    end
     
     if ~exist('ambi_run_pinv','file')
         addpath(fullfile('..', 'matlab'));
@@ -15,6 +20,11 @@ function [ret] = interactive
     try
         load(defaults_file);
     catch e
+        reset = true;
+    end
+    
+    if reset
+        fprintf('Reseting to default values.\n');
         %display(e)
         defaults.csv_path = 'example.csv';
         defaults.speaker_array_name = 'example';
@@ -29,9 +39,14 @@ function [ret] = interactive
         defaults.version = 2;
     end
     
+    % version 1 did not have a version field
     try
         defaults.version;
     catch e
+        defaults.version = 1;
+    end
+    
+    if defaults.version < 2
         fprintf('upgrading file to version 2\n');
         defaults.version = 2;
         defaults.alpha = 0;
