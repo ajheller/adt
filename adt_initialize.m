@@ -7,6 +7,7 @@
 % in that file.
 % ----------
 
+clear adt
 global adt
 
 [install_dir, ~, ~ ] = fileparts(mfilename('fullpath'));
@@ -21,13 +22,16 @@ adt_set_defaults( ...
     'matlab_version', ver(), ...
     'version', '1.2');
 
-adt.do_plots = ~inOctave();
-adt.channel_order = 'acn';
-adt.channel_normalization = 'sn3d';
-adt.mixed_order_scheme = 'HV';
-adt.decoder_dir = ambi_dir('decoders');
-adt.channel_name_format = '%d.%d%c';
-adt.decoder_input_fullset = 0;
+adt_set_defaults( ...
+    'channel_order', 'acn', ...
+    'channel_normalization', 'sn3d', ...
+    'mixed_order_scheme', 'HV', ...
+    'channel_name_format', '%d.%d%c', ...
+    'decoder_input_fullset', 0);
+
+adt_set_defaults( ...
+    'do_plots', ~inOctave(), ...
+    'decoder_dir', ambi_dir('decoders'));
 
 if exist('adt_initialize_local.m', 'file')
     fprintf('\nRunning local initializations.\n')
