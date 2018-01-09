@@ -86,7 +86,7 @@ for f = 1:4
     
     out = zeros(Fs,5);
     
-    for o = 1:6
+    for o = 1:5 %6
         nfc = nfc_init(Fs, o , 0.0, r, 1);
         out(:,o) = nfc_process(o, nfc(1), nfc(2:end), in, true);
     end

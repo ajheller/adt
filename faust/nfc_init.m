@@ -65,7 +65,7 @@ function [ out ] = nfc_init( Fs, o, rd1, rd2, g )
             
             out = [x5_g, x5_d1,x5_d2,x5_d3,x5_d4,x5_d5] ;
         case 6
-            [p,f,r] = BesselPoly(6);
+            [p,r, err] = BesselPoly(6);
             x6_d = zeros(1, 2*length(f));
             
             for i = 1:length(f)
