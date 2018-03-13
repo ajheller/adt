@@ -22,7 +22,7 @@ are written into the directory ../decoders.  This can be changed by
 editing the file `ambi_decoders_dir.m.`
 
 The Faust implementation supports near-field correction (NFC) up to
-fifth-order (this can be extended, if needed), level and distance
+sixth-order (this can be extended, if needed), level and distance
 compensation, and phase-matched bandsplitting filters for two-band
 decoding.  Three decoder topologies are supported, single band,
 single-matrix with shelf filters, and dual-matrix (Vienna).  In the
