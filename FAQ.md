@@ -28,7 +28,7 @@ for partial coverage arrays, such as domes.
 
 As for adjustments...
 
-* with the PINV decoders, you can adjust ‘alpha’ which trades between
+* with the PINV decoders, you can adjust ï¿½alphaï¿½ which trades between
   directional accuracy and uniform loudness.
 
 * with the AllRAD, you can play with the location of the virtual
@@ -167,13 +167,21 @@ the desired input and output format, for example
     C_out = ambi_channel_definitions(3,3,'HV','ACN','SN3D')
     write_faust_adapter(C_in, C_out, 'fuma2ambix3.dsp', 'fuma2ambix3')
 
-`write_sox_remix_adapter()` will generate the a remix command for Sox that 
+`write_sox_remix_adapter()` will generate the remix command for Sox that 
 converts between the two formats, for example
 
     >> write_sox_remix_adapter(C_in, C_out)
     ans =
 
     'remix -m 1v1.414214 3 4 2 9v0.866025 7v0.866025 5 6v0.866025 8v0.866025 16v0.790569 14v0.745356 12v0.843274 10 11v0.843274 13v0.745356 15v0.790569'
+
+and the inverse
+
+    >> write_sox_remix_adapter(C_out, C_in)
+    ans =
+    'remix -m 1v0.707107 4 2 3 7 8v1.154701 6v1.154701 9v1.154701 5v1.154701 13 14v1.185854 12v1.185854 15v1.341641 11v1.341641 16v1.264911 10v1.264911'
+
+For other systems, you can read off the channel order and gain directly form the remix command.
 
 ---
 **Q6) I get the follwing error when running the ADT.  What does it mean?**
