@@ -2,10 +2,10 @@ function [ out ] = nfc_init( Fs, o, rd1, rd2, g )
     %UNTITLED2 Summary of this function goes here
     %   Detailed explanation goes here
     
-    % rd1 is radius forward (encoding)
-    % rd2 is radius inverse (decoding)
+    % rd1 is radius forward (encoding) in meters
+    % rd2 is radius inverse (decoding) in meters
     
-    c = 340.29;
+    c = 340.29; % meters/sec
     
     w1 = 0;
     w2 = c / (rd2 * Fs);
