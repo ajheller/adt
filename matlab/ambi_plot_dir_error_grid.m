@@ -3,7 +3,7 @@ function [gca] = ambi_plot_dir_error_grid(gca, re, geo, S, V, var_name, ...
     %%  rE direction error figure
     
     if ~exist('gca', 'var') || isempty(gca)
-        gca = figure;
+        gca = figure('visible', adt_get_default('plots_visible', 'on'));
     end
     
     if ~ inOctave()

@@ -24,7 +24,7 @@ function run_thrive_1
     channel_order = 'acn';
     channel_normalization = 'sn3d';
     do_plots = [];
-    out_path = [];
+    out_path = fullfile(ambi_dir('decoders'), 'ts16');
     
     if false
         % read from listing of HRIR files

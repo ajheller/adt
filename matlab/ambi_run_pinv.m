@@ -49,27 +49,29 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %% fill in defaults
     if ~exist('S','var')
         S = SPKR_ARRAY_CCRMA_LISTENING_ROOM(4);
-    end;
+    end
     
     if ~exist('ambi_order','var') || isempty(ambi_order)
         ambi_order = 3;
-    end;
+    end
     
     if ~exist('imag_spkrs','var')
         imag_spkrs = []; %#ok<*NASGU>
-    end;
+    end
     
     if ~exist('out_path','var')
         out_path = [];
     end
     
     if ~exist('do_plots','var') || isempty(do_plots)
-        do_plots = ~inOctave();
-    end;
+        do_plots = adt_get_default('do_plots', ~inOctave())
+    end
     
     if ~exist('scheme', 'var'), scheme = []; end;
     
-    if ~exist('alpha', 'var'), alpha = 0; end;
+    if ~exist('alpha', 'var') || isempty(alpha)
+        alpha = 0; 
+    end
     
     %% decoder type
     % set to:
@@ -123,7 +125,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         gramian = Y'*Y;
         fprintf('det(gramian) = %d\n\n',det(gramian));
         if do_plots
-            figure();
+            figure('visible', adt_get_default('plots_visible', 'on'));
             imagesc(Y'*Y);
             title('Gramian Matrix -- spherical harmonic aliasing');
             colorbar;

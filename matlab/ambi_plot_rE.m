@@ -33,10 +33,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %% defaults
     if ~exist('fig_title', 'var') || isempty(fig_title)
         fig_title = strrep(S.name,'_',' ');
-    end;
+    end
     if ~exist('mode','var') || isempty(mode)
         mode = 5;
-    end;
+    end
     
     if ~exist('ele_min', 'var') || isempty(ele_min)
         ele_min = -88;
@@ -110,7 +110,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     %% rV rE direction difference plot
     if true
-        gcadd = figure();
+        gcadd = figure('visible', adt_get_default('plots_visible', 'on'));;
         set(gcadd,'numbertitle','on','name', 'rV rE direction difference');
         imagesc( geo.az(1,:)*180/pi, geo.el(:,1)*180/pi,...
             reshape(ambi_dir_diff(rV.u,rE.u) .* 180/pi, size(geo.x)));
@@ -132,7 +132,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %    http://octave.1599824.n4.nabble.com/FLTK-refresh-required-td4655874.html
     if true
         
-        gca2=figure();
+        gca2=figure('visible', adt_get_default('plots_visible', 'on'));;
         
         figtitle(fig_title_sanitized, ...
             'fontsize', 16, 'fontweight', 'bold');
@@ -326,7 +326,7 @@ function [ ] = ambi_plot_rV( rE, E, geo, fig_title, fig_title_sanitized )
     shaded_renderer = ~inOctave();
     if true
         
-        gca2=figure();
+        gca2=figure('visible', adt_get_default('plots_visible', 'on'));;
         
         figtitle(fig_title_sanitized, ...
             'fontsize', 16, 'fontweight', 'bold');

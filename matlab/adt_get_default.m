@@ -1,9 +1,10 @@
-function value = adt_get_default(key, default)
+function [value, found] = adt_get_default(key, default)
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
     global adt
-    
-    if isfield(adt, key)
+
+    found = isfield(adt, key);
+    if found
         value = adt.(key);
     else
         value = default;

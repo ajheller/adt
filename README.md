@@ -17,7 +17,7 @@ The toolbox takes loudspeaker locations as input and writes out
 decoders in Faust [5] that can be compiled to VST, Supercollider, Pd,
 MaxDSP, ...  (see http://faust.grame.fr/ for more about Faust), as
 well as presets for Ambdec and Matthias Kronlachner's ambiX plugins
-(http://www.matthiaskronlachner.com/?p=2015).  By default, decoders
+(http://www.matthiaskronlachner.com/?p=2015)*.  By default, decoders
 are written into the directory ../decoders.  This can be changed by
 editing the file `ambi_decoders_dir.m.`
 
@@ -40,15 +40,17 @@ most users specify them directly in a top-level 'run-' file, using the
 toolbox function `ambi_spkr_array()`.  There is also code to read them
 from AmbDec presets.
 
-To use the code you will need to add the ./matlab directory to your
-loadpath.  One way to do this is to cd to the matlab directory and
-execute:
+To use the code you will need to start MATLAB, set the working
+directory to the where you installed the toolbox, and then run the
+initialization script.
 
-    > addpath(pwd)
-   
-then cd to the examples directory
+    > cd [the directory containing this README file]
+    > adt_initialize
 
-    > cd ../examples
+at this point you should be able to run some of the scripts from the
+examples directory.
+
+	> run_dec_cube
 
 See the files examples/run_*.m for sample invocations.  Most users
 create a 'run' file for their specific speaker array.

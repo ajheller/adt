@@ -52,7 +52,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     %% defaults
     if ~exist('do_plots','var') || isempty(do_plots)
-        do_plots = ~inOctave();
+        do_plots = adt_get_default('do_plots', ~inOctave())
     end
     
     if ~exist('scheme', 'var'), scheme = []; end 

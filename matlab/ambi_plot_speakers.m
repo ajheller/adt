@@ -20,9 +20,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     % Author: Aaron J. Heller <heller@ai.sri.com>
     % $Id$
-    
+%%    
     % reuse the figures for the speaker plots
     persistent gcaV gcaP
+    persistent gcas
+    if isempty(gcas)
+        if ~inOctave()
+            gcas = gobjects(2);
+        else
+            gcas = zeros(2,1);
+        end
+    end
     
     if ~exist('figure_title', 'var') || isempty(figure_title)
         figure_title = sprintf('Speaker Locations for %s', ...
@@ -32,8 +40,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     if exist('V', 'var') && isstruct(V) && isfield(V,'xyz')
         % allrad
         if isempty(gcaV) || ~ishandle(gcaV)
-            gca1 = figure();
-            gcaV = gca1;
+            gca1 = figure('visible', adt_get_default('plots_visible', 'on'));
+            gcas = gca1;
         else
             gca1 = gcaV;
             figure(gca1);
@@ -41,7 +49,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     else
         % pinv
         if isempty(gcaP) || ~ishandle(gcaP)
-            gca1 = figure;
+            gca1 = figure('visible', adt_get_default('plots_visible', 'on'));
             gcaP = gca1;
         else
             gca1 = gcaP;
@@ -115,7 +123,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         end
     end
     
-    %% make nice speaker stands the way Furse does.
+    %% make nice speaker stands
     zz = min(S.z .* S.r) - .2;
     for i = 1:length(S.x)
         line(...
