@@ -2,7 +2,7 @@ function [ s ] = spherical_t_design( dim, np, t )
     %SPHERICAL_T_DESIGN loads sphereical t-design from file
     % spherical_t_design( dim, np, t ) loads and returns the
     % specified spherical t-design.  For more information see
-    %   http://www2.research.att.com/~njas/sphdesigns/index.html
+    %   http://neilsloane.com/sphdesigns/
     
     %{
 This file is part of the Ambisonic Decoder Toolbox (ADT).
