@@ -142,6 +142,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     name = [name, sprintf('_pinv_max_rE')];
             end
             
+        case 3   % projection -- just for comparison, not recommended
+            M_mm = Y;
+            switch D.decoder_type
+                case {2,3}
+                    name = [name, sprintf('_proj_match_rV_max_rE')];
+                case 1
+                    name = [name, sprintf('_proj_max_rE')];
+            end
+            
+            
         case 2   % energy limited mode matching
             [ YU, YS, YV] = svd(Y);
             % Y = YU * YS * YV'
