@@ -9,7 +9,7 @@ function [D, S, M, C, out_path] = run_iem_allrad(path, spkr_array_name)
     % sample invocation:
     % >> cd Documents/adt  % (or wherever you keep it)
     % >> adt_initialize;
-    % >> run_iem_allrad('examples/iem-allrad-export.json', 'iem_test')
+    % >> run_iem_allrad('examples/Produktionsstudio_o5.json', 'Produktion_Studio');
     
     %% defaults
     if ~exist('spkr_array_name', 'var') || isempty(spkr_array_name)
@@ -19,7 +19,7 @@ function [D, S, M, C, out_path] = run_iem_allrad(path, spkr_array_name)
     %% set up channel struct with Ambisonic order and channel order 
     %% and normalization conventions.
     
-    C = ambi_channel_definitions(2, 2, 'HV', 'FuMa', 'FuMa');
+    C = ambi_channel_definitions(3, 3, 'HV', 'ambix', 'ambix');
     
     %% import the speaker array
     [S, S_imag] = iem_allrad_import(path, spkr_array_name);
@@ -27,8 +27,7 @@ function [D, S, M, C, out_path] = run_iem_allrad(path, spkr_array_name)
     % get cartesian coordinates (in meters) of any imaginary speakers
     % x,y,z are unit vectors (I know... not the best names, sorry), so need
     % to multiply them by r
-    imag_spkrs = [S_imag.x, S_imag.y, S_imag.z] .* ...
-        [S_imag.r, S_imag.r, S_imag.r];
+    imag_spkrs = [S_imag.x, S_imag.y, S_imag.z] .* S_imag.r(:, [1,1,1]);
     
     %% run allrad!
     

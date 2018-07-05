@@ -10,8 +10,9 @@ function [S, S_imag] = iem_allrad_import(path, spkr_array_name)
     % the imaginary speakers in the array.
     
     % example invocation:
+    % >> cd Documents/adt  % (or wherever you keep it)
     % >> adt_initialize;
-    % >> S = iem_allrad_import('examples/iem-allrad-export.json', 'iem_test');
+    % >> [S, S_imag] = iem_allrad_import('examples/Produktionsstudio_o5.json', 'Produktion_Studio');
     
     % NOTE: This ignores the speaker gain parameter in the JSON file.
     
@@ -26,15 +27,27 @@ function [S, S_imag] = iem_allrad_import(path, spkr_array_name)
     
     %% make sure jsonlab is on the path
     if ~exist('loadjson', 'file')
-        addpath('matlab/jsonlab-1.5');
+        addpath(fullfile(ambi_dir('matlab'), 'jsonlab-1.5'));
     end
     
     %% 
     %j = jsondecode(fileread(path)); % in recent versions of MATLAB
     j = loadjson(path, 'SimplifyCell', true);
     
-    L = j.LoudspeakerLayout.Loudspeakers;
+    try
+        fprintf('importing: %s\ndescription: %s\n', ...
+            j.LoudspeakerLayout.Name, ...
+            j.LoudspeakerLayout.Description);
+        
+        L = j.LoudspeakerLayout.Loudspeakers;
+    catch ME
+        display(ME.msgtext);
+    end
     
+    % IEM AllRad plugin may scramble speaker order, so sort on Channel 
+    [~, sortIdx] = sort([L(:).Channel]);
+    L = L(sortIdx);
+
     A = [[L(:).Azimuth]', [L(:).Elevation]', [L(:).Radius]'];
     
     L_imag = [L(:).IsImaginary];
