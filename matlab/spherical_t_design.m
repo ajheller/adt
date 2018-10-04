@@ -46,5 +46,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     s.x = d(:,1);
     s.y = d(:,2);
     s.z = d(:,3);
+    s.w = ones(size(s.x))/length(s.x) * 4 * pi;
     
 end
