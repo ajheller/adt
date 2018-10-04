@@ -1,5 +1,5 @@
 function [D, S, M, C, out_path] = ambi_run_pinv( S, ambi_order, imag_spkrs, ...
-        out_path, do_plots, scheme, alpha) %#ok<*INUSL>
+        out_path, do_plots, scheme, alpha, decoder_type) %#ok<*INUSL>
     %AMBI_RUN_PINV() ambisonic decoder using pseudoinverse (aka mode matching).
     %   top-level function to design a decoder using inversion [1,2]
     %
@@ -64,21 +64,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     if ~exist('do_plots','var') || isempty(do_plots)
-        do_plots = adt_get_default('do_plots', ~inOctave())
+        do_plots = adt_get_default('do_plots', ~inOctave());
     end
     
-    if ~exist('scheme', 'var'), scheme = []; end;
+    if ~exist('scheme', 'var'), scheme = []; end
     
     if ~exist('alpha', 'var') || isempty(alpha)
         alpha = 0; 
     end
     
+    if ~exist('decoder_type', 'var') || isempty(decoder_type)
+        decoder_type = 2;
+    end
+        
     %% decoder type
     % set to:
     %  1 for 1 band, rE max
     %  2 for 2 band, shelf filters, one matrix
     %  3 for 2 band, vienna type, two matricies
-    D.decoder_type = 2;
+    D.decoder_type = decoder_type;
     
     %% build up description and filename in 'name'
     name = S.name;
@@ -112,8 +116,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     %% shelf filter gains
-    % Gamma is the per-order gains for max_rE
-    Gamma = ambi_shelf_gains(C, S, 'energy');   % 'amp','rms'
+    switch D.decoder_type
+        case {1,2,3}
+            % Gamma is the per-order gains for max_rE
+            Gamma = ambi_shelf_gains(C, S, 'energy');   % 'amp','rms'
+        case 4
+            Gamma = ambi_in_phase_gains(C, S, 'amp');
+            %D.decoder_type = 1; % FIXME
+        otherwise
+            error('Unknown decoder type: %d', D.decoder_type)
+    end
     
     %% noops from allrad code
     V = []; V2R = []; Sa = []; H=[]; % no virtual speakers

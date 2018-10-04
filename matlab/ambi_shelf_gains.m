@@ -1,4 +1,4 @@
-function [gammas, g0] = ambi_shelf_gains( C, S, type )
+function [gammas, g0, type] = ambi_shelf_gains( C, S, type )
     %AMBI_SHELFS  compute shelf gains for Decodage max_rE
     %   C is channel definition struct
     %   S is speaker array definition struct
@@ -49,6 +49,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     % Author: Aaron J. Heller <heller@ai.sri.com>
     % $Id$
     
+    %% defaults
+    
+    if ~exist('type','var') || isempty(type)
+        type = adt_get_default('lf_hf_g0', 'rms');
+    end
     %%
     if C.v_order > 0
         windowPoly = @(n)LegendrePoly(n);

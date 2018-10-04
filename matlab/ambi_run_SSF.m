@@ -218,6 +218,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     D.input_scale = C.encoding_convention;
     
-    ambi_write_decoder_engine_configuration(Spkr,C,M,D,Gamma); %,name,out_path);
+    [M, D] = ambi_write_decoder_engine_configuration(Spkr,C,M,D,Gamma); %,name,out_path);
     
 end

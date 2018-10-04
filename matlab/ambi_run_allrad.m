@@ -128,7 +128,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     %% shelf filters
     % Gamma is the per-order gains for max_rE
-    Gamma = ambi_shelf_gains(C, S, 'amp');
+    [Gamma, g0, g0_type] = ambi_shelf_gains(C, S);
     
     name = [name, '_rE_max'];
     
@@ -141,6 +141,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %%
     [M,D,name,out_path] = ...
         ambi_write_decoder_engine_configuration(S,C,M_mm,D,Gamma,name,out_path);
+    
+    D.g0_type = g0_type;
+    D.g0 = g0;
+    D.name = name;
     
     %% save run for posterity
     save([out_path '-' datestr(clock,30) '.mat'], ...
