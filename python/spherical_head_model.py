@@ -30,7 +30,7 @@ from scipy.integrate import quad
 # MATLAB style plotting
 import matplotlib.pyplot as plt
 
-c = constants.mach   # speed of sound in m/s at 15 C, 1 atm
+c = constants.speed_of_sound   # in m/s at 15 C, 1 atm
 
 _default_tolerance = 1e-10
 
@@ -178,7 +178,7 @@ def ray_hrtf(freq, theta, source_range=None, radius=c/(2*pi),
         term_dem = (m + 1) * za * Qa - Qa1
 
         # term = ((2*m+1) * P * Qr) / ((m + 1) * za * Qa - Qa1)
-        #term = term_num/term_dem
+        # term = term_num/term_dem
         # print(m, term, P, Qr, za, Qa, Qa1, term_num, term_dem)
         term = cdiv(term_num, term_dem)
         if np.isnan(term):
@@ -202,10 +202,12 @@ def ray_hrtf(freq, theta, source_range=None, radius=c/(2*pi),
     return H
 
 
+# complex division experiments
 def cdiv_wtf():
     return ((-2.30904201149e+151-1.97596452689e+151j)
             /
             (-6.85281000623e+156-3.74972445929e+156j))
+
 
 def cdiv(a, b):
     f = 1/np.abs(b)
@@ -217,12 +219,15 @@ def cdiv(a, b):
         print("normalzed NAN!!", q, f, a, b)
     return q
 
-def cdivs(a,b):
+
+def cdivs(a, b):
     q = a/b
     if np.isnan(q):
         print("simple NAN!!", q, a, b)
     return q
 
+
+##
 def ray_hrir(theta, source_range=None, radius=c/(2*pi),
              pad=1,
              advance=None,
@@ -384,6 +389,13 @@ def head_to_sphere_radius(half_width, half_height, half_length):
     return a_e/1000
 
 
+def head_radius_to_wavecount(f, h_r=0.085):
+    "return number of cycles around sphere radius, h_r at frequency, f"
+    wavelength = c / f                        # wavelength of f in meters
+    wavecount = 2 * np.pi * h_r / wavelength  # number of cycles around sphere
+    return wavecount
+
+
 def abs_sqr(x):
     return np.real(x * np.conjugate(x))
 
@@ -398,10 +410,12 @@ def random_incidence_response(source_range=2.0, sphere_radius=0.085,
     freqs = np.logspace(np.log10(low), np.log10(high), nfreqs)
 
     # normally we'd integrate over the full sphere, but ray_hrtf is radially
-    # symmetric around theta=0, so we just integrate from in zenith angle
+    # symmetric around theta=0, so we just integrate from 0 to pi in zenith
+    # angle
     def g(th):
         """ integrand """
-        return np.sin(th) * abs_sqr(ray_hrtf(f, th, source_range, sphere_radius))
+        return (np.sin(th) *
+                abs_sqr(ray_hrtf(f, th, source_range, sphere_radius)))
     # quad returns a tuple (result, abserr), use [0] to get result
     r = np.array([quad(g, 0, pi)[0] for f in freqs])/2
 
@@ -420,11 +434,13 @@ def random_incidence_response(source_range=2.0, sphere_radius=0.085,
 
 
 def frequency_response(source_range=2.0, sphere_radius=0.085,
-                       low=20, high=20e3, nfreqs=200, plot=True):
+                       low=200, high=20e3, nfreqs=200, plot=True):
 
     freqs = np.logspace(np.log10(low), np.log10(high), nfreqs)
 
-    thetas = np.linspace(0, pi, 7)
+    thetas = np.linspace(0, pi, 19)
+    thetas_deg = np.arange(90, 181, 10)
+    thetas = np.pi/180 * thetas_deg
 
     r = np.array([[np.abs(ray_hrtf(f, th, source_range, sphere_radius))
                   for f in freqs]
@@ -432,15 +448,15 @@ def frequency_response(source_range=2.0, sphere_radius=0.085,
 
     (r_diff, f_diff) = random_incidence_response(source_range, sphere_radius,
                                                  low, high, nfreqs, plot=False)
-    #print(np.shape(r_diff), np.shape(freqs))
+    # print(np.shape(r_diff), np.shape(freqs))
 
     if plot:
-        fig = plt.figure(figsize=(8,5), dpi=300)
+        fig = plt.figure(figsize=(8, 5), dpi=300)
         plt.semilogx(freqs, 20*np.log10(np.transpose(r)))
         plt.semilogx(freqs, 10*np.log10(r_diff), lw=2, ls='--')
 
         plt.xlim(low, high)
-        plt.legend(thetas * 180/pi, loc='upper left', bbox_to_anchor=(1.02, 1))
+        plt.legend(thetas_deg, loc='upper left', bbox_to_anchor=(1.02, 1))
         plt.grid(True, which='both')
         plt.title("Frequency response for different incident angles\n" +
                   ("range=%4g m, radius=%4g mm" %
@@ -468,7 +484,7 @@ def polar_response(source_range=2.0, sphere_radius=0.085,
                (source_range, sphere_radius*1e3)))
     plt.show()
 
-    #return r, freqs, thetas
+    # return r, freqs, thetas
 
 
 def write_hrirs(hf_cutoff=np.Inf):
