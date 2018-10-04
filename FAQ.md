@@ -28,7 +28,7 @@ for partial coverage arrays, such as domes.
 
 As for adjustments...
 
-* with the PINV decoders, you can adjust �alpha� which trades between
+* with the PINV decoders, you can adjust 'alpha' which trades between
   directional accuracy and uniform loudness.
 
 * with the AllRAD, you can play with the location of the virtual
@@ -232,3 +232,46 @@ speaker array.  Even though the speaker array is symetrical, the
 triangular tesselation might not be, hence the resulting decoder
 matrix is not symetrical.  See references [1-3,20] in README.md for
 further details about AllRAD decoding.
+
+
+---
+**Q11) What coordinate system does the ADT use for specifying the 
+loudspeaker array?**
+
+A11) Not surprisingly, the ADT uses the Ambisonics convention, which is 
+also used by acoustics, ground navigation, ISO standards for 
+human-centric systems (e.g., ISO2631), ...
+
+* +/- X is front/back 
+
+* +/- Y is left/right 
+
+* +/- Z is up/down 
+
+both the coordinate axises and the ambisonic channels. The 
+relationship to angular coordinates is 
+
+* x = cos(az) * cos(el) 
+
+* y = sin(az) * cos(el) 
+
+* z = sin(el) 
+
+which implies 
+
+* azimuth, az, is clockwise rotation around the Z-axis, from the X-Z 
+plane, with the X-axis being 0.
+
+* elevation, el, is angle from the X-Y plane, positive in the positive 
+  Z direction 
+
+Angelo Farina has a good discussion at 
+
+  http://pcfarina.eng.unipr.it/Aurora/HOA_explicit_formulas.htm 
+
+There's a diagram of the various conventions in the doc directory 
+
+ doc/2009 Schacher Coordinate Systems.graffle.pdf 
+
+It's also covered in the doc section of ambi_mat2spkr_array.m 
+
