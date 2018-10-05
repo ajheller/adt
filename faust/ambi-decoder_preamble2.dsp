@@ -410,7 +410,7 @@ nfc_input_bus(nc) = par(i,nc, nfc_inp(nfc_input, m.take(i+1,co), r_bar, 1.0));
 gamma_bus(n) = par(i,nc, gain( m.take(m.take(i+1,co)+1, gamma(n))));
 
 // output gain and muting
-output_gain = hslider("gain [unit:dB]", -10, -30, +10, 1): mu.db2linear :*(checkbox("mute")<0.5): dezipper;
+output_gain = hslider("gain [unit:dB]", 0, -30, +10, 1): mu.db2linear :*(checkbox("mute")<0.5): dezipper;
 
 gain_muting_bus(0,n) = bus(n);
 gain_muting_bus(1,n) = par(i,n,*(output_gain));
