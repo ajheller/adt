@@ -77,9 +77,9 @@ hold off
 clear all;
 
 Fs_r = [44100,48000,96000,192000];
-r  = 2.0;
+r  = 1.0;
 
-for f = 1:4
+for f = 2%; 1:4
     Fs = Fs_r(f);
     in = zeros(Fs,1);
     in(1) = 1;
@@ -94,19 +94,41 @@ for f = 1:4
     fout = fft(out);
     
     figure(2)
-    subplot(2,2,f)
+    %subplot(1,2,1);
+    lw = 2;
+    %subplot(2,2,f)
     if true % gain in linear units
-        semilogx(1:(Fs/2), abs(fout(1:(Fs/2),:)), 'linewidth', 3);
-        axis([1, 24000, 0, 1.1]);
-        ylabel('Gain', 'FontSize', 14);
+        semilogx(1:(Fs/2), abs(fout(1:(Fs/2),:)), 'linewidth', lw);
+        colormap jet
+        axis([2.4, 24000, 0, 1.1]);
+        ylabel('Gain (linear)', 'FontSize', 14);
     else  % gain dB
-        semilogx(1:(Fs/2), 20*log10(abs(fout(1:(Fs/2),:))), 'linewidth', 3);
+        semilogx(1:(Fs/2), 20*log10(abs(fout(1:(Fs/2),:))), 'linewidth', lw);
         axis([10, 24000, -80, 5]);
         ylabel('Gain (dB)', 'FontSize', 14);
     end
-    title(sprintf('Fs=%d Hz, r=%d meters', Fs, r), 'FontSize', 16);
+    %title(sprintf('Amplitude Response (Fs=%d Hz, r=%d m)', Fs, r), 'FontSize', 16);
+    title(sprintf('Amplitude Response (r=%d m)', r), 'FontSize', 16);
     xlabel('Frequency (Hz)', 'FontSize', 14);
+    legend({'1','2','3','4','5'}, 'Location', 'east');
     grid on
+    
+    figure(3)
+    %subplot(2,2,f);
+    %subplot(1,2,2);
+    phase = 180/pi*flipud(unwrap(flipud(angle(fout(1:(Fs/2),:)))));
+    %phase(:,[4,5]) = phase(:,[4,5]) + 2*pi;
+    semilogx(1:(Fs/2), phase, 'linewidth', lw);
+    %axis square
+    %title(sprintf('Phase Response (Fs=%d Hz, r=%d m)', Fs, r), 'FontSize', 16);
+    title(sprintf('Phase Response (r=%d m)', r), 'FontSize', 16);
+    xlabel('Frequency (Hz)', 'FontSize', 14);
+    ylabel('Phase (deg)', 'FontSize', 14);
+    xlim([2.4,24000]);
+    ylim([0, 500]);
+    legend({'1','2','3','4','5'}, 'Location', 'east');
+    grid on
+    1;
 end
 
 %% plot frequency response for different radii
