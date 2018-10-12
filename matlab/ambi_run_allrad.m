@@ -71,7 +71,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         do_plots = adt_get_default('do_plots', ~inOctave());
     end
     
-    if ~exist('scheme', 'var'), scheme = 'amb'; end;
+    if ~exist('scheme', 'var'), scheme = 'amb'; end
     
     %% decoder type
     % set to:
