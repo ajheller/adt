@@ -1,4 +1,4 @@
-function [ D ] = run_brh_spring2017( order )
+function [ D, S, M, C ] = run_brh_spring2017( order )
     %UNTITLED4 Summary of this function goes here
     %   Detailed explanation goes here
     
@@ -24,6 +24,17 @@ function [ D ] = run_brh_spring2017( order )
     %x = ambi_optimize_matrix2(Mx,C,S);
     
     %ambi_plot_rE(S,[],x,C)
+    
+    %% make sure jsonlab is on the path
+    if ~exist('savejson', 'file')
+       addpath(fullfile(ambi_dir('matlab'), 'jsonlab-1.5'));
+    end
+    
+    fid = fopen(fullfile(ambi_dir('examples'), 'SCMD_brh_spring2017.json'), 'w');
+    fprintf(fid, savejson('', ...
+        struct('S', S, 'C', C, 'M', M, 'D', D)));   
+    fclose(fid);
+    
     
 end
 
