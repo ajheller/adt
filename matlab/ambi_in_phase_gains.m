@@ -14,6 +14,7 @@ function [ gammas, g0 ] = ambi_in_phase_gains( C, S, type )
             (factorial(M) ./ factorial(M-m));
     end
     
+    g0 = 1; %FIXME
     
 end
 
