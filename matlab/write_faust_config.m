@@ -78,10 +78,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         'nbands = %d;\n'],...
         D.freq_bands);
     
-    fprintf(fid, ...
+    if D.decoder_type == 4
+        decoder_type = 1;
+    else
+        decoder_type = D.decoder_type;
+    end
+        
+     fprintf(fid, ...
         ['\n// decoder type\n'...
         'decoder_type = %d;\n'],...
-        D.decoder_type);
+        decoder_type);
     
     fprintf(fid, ...
         ['\n// crossover frequency in Hz\n'...
@@ -167,16 +173,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         '\n//  Used to implement shelf filters, or to modify velocity matrix'...
         '\n//  for max_rE decoding, and so forth.  See Appendix A of BLaH6.\n']);
     switch D.decoder_type
-        case 1    % one-band rE_max
+        case {1,4}   % one-band rE_max and in_phase
             write_faust_vector( D.gains, 'gamma(0)', fid);
             
         case {2,3} % two-band shelf and vienna
             write_faust_vector( D.lf_gains, 'gamma(0)', fid);
             write_faust_vector( D.hf_gains, 'gamma(1)', fid);
+            
+        otherwise
+            error('unimplmented decoder type: %d', D.decoder_type);
     end
     
     switch D.decoder_type
-        case 1 % one-band rE_max
+        case {1,4} % one-band rE_max
             fprintf(fid, '\n// gain matrix\n');
             write_faust_speaker_matrix(M,0,'s',fid);
             

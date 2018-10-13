@@ -1,4 +1,4 @@
-function [ gammas, g0 ] = ambi_in_phase_gains( C, S, type )
+function [ gammas, g0, g0_type ] = ambi_in_phase_gains( C, S, type )
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
     
@@ -15,6 +15,7 @@ function [ gammas, g0 ] = ambi_in_phase_gains( C, S, type )
     end
     
     g0 = 1; %FIXME
+    g0_type = 'amp';
     
 end
 

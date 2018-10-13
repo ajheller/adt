@@ -1,6 +1,6 @@
 function [D, S, M, C, out_path] = ...
         ambi_run_allrad( S, ambi_order, imag_spkrs, ...
-        out_path, do_plots, scheme )
+        out_path, do_plots, scheme, ~, decoder_type )
     %AMBI_RUN_ALLRAD ambisonic decoder using hybrid ambi/vbap scheme
     %   top-level function to design a decoder using Zotter/Framk AllRAD hybrid
     %   ambi/vbap appoarch [1,2]
@@ -17,6 +17,8 @@ function [D, S, M, C, out_path] = ...
     %     to produce plots in MATLAB, no plots in Octave.
     %  scheme is HP or AMB for conventional mixed orders used in AMB files,
     %     HV for newer scheme from [3]
+    %  alpha not used for allrad
+    %  decoder_type 
     %
     % [1] F. Zotter and M. Frank, "All-Round Ambisonic Panning and
     % Decoding," J. Audio Eng Soc, vol. 60, no. 10, pp. 807?820,
@@ -78,7 +80,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %  1 for 1 band, rE max
     %  2 for 2 band, shelf filters, one matrix
     %  3 for 2 band, vienna type, two matricies
-    D.decoder_type = 2; %1;
+    
+    if ~exist('decoder_type', 'var') || isempty(decoder_type)
+        D.decoder_type = 2;
+    else
+        D.decoder_type = decoder_type;
+    end
     
     %% build up description and filename in 'name'
     name = S.name;
@@ -127,10 +134,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     M_mm = Ma(Sa.real,:);
     
     %% shelf filters
-    % Gamma is the per-order gains for max_rE
-    [Gamma, g0, g0_type] = ambi_shelf_gains(C, S);
-    
-    name = [name, '_rE_max'];
+    switch D.decoder_type
+        case {1,2,3}
+            % Gamma is the per-order gains for max_rE
+            [Gamma, g0, g0_type] = ambi_shelf_gains(C, S);
+            name = [name, '_rE_max'];
+        case 4
+            [Gamma, g0, g0_type] = ambi_in_phase_gains(C, S);
+            name = [name, '_in_phase'];
+    end
     
     if do_plots
         ambi_plot_rE(S, V, ambi_apply_gamma(M_mm, Gamma, C), C, name);

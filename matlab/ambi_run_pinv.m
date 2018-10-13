@@ -74,7 +74,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     if ~exist('decoder_type', 'var') || isempty(decoder_type)
-        decoder_type = 2;
+        D.decoder_type = decoder_type;
+    else
+        D.decoder_type = 2;
     end
         
     %% decoder type
@@ -98,6 +100,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             name = [name, sprintf('_%dh%dv', C.h_order, C.v_order)];
         case 'HP'
             name = [name, sprintf('_%dh%dp', C.h_order, C.v_order)];
+        otherwise
+            error('unknown scheme:' %s', C.scheme);
     end
     
     %%
@@ -120,8 +124,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         case {1,2,3}
             % Gamma is the per-order gains for max_rE
             Gamma = ambi_shelf_gains(C, S, 'energy');   % 'amp','rms'
+            gamma_type = 'max_rE';
         case 4
             Gamma = ambi_in_phase_gains(C, S, 'amp');
+            gamma_type = 'in_phase';
             %D.decoder_type = 1; % FIXME
         otherwise
             error('Unknown decoder type: %d', D.decoder_type)
@@ -149,18 +155,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             M_mm = pinv(Y)';
             switch D.decoder_type
                 case {2,3}
-                    name = [name, sprintf('_pinv_match_rV_max_rE')];
-                case 1
-                    name = [name, sprintf('_pinv_max_rE')];
+                    name = [name, '_pinv_match_rV_', gamma_type];
+                case {1,4}
+                    name = [name, '_pinv_', gamma_type];
             end
             
         case 3   % projection -- just for comparison, not recommended
             M_mm = Y;
             switch D.decoder_type
                 case {2,3}
-                    name = [name, sprintf('_proj_match_rV_max_rE')];
+                    name = [name, '_proj_match_rV_', gamma_type];
                 case 1
-                    name = [name, sprintf('_proj_max_rE')];
+                    name = [name, '_proj_', gamma_type];
             end
             
             
@@ -188,7 +194,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             else
                 pinv_type = sprintf('energy_limit_%03i', round(alpha*100));
             end
-            name = [name, '_pinv_' pinv_type '_rV_max_rE' ];
+            name = [name, '_pinv_' pinv_type '_rV_', gamma_type ];
     end
     
     if do_plots
