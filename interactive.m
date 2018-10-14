@@ -5,9 +5,9 @@ function [ret] = interactive(reset)
         reset = false;
     end
     
-    if ~exist('ambi_run_pinv','file')
-        addpath(fullfile('..', 'matlab'));
-        if ~exist('ambi_run_pinv','file')
+    if ~exist('run_dec_interactive','file')
+        adt_initialize;
+        if ~exist('run_dec_interactive','file')
             error('Cannot find ADT MATLAB scripts');
         end
     end
@@ -36,7 +36,8 @@ function [ret] = interactive(reset)
         defaults.technique = 1; % allrad
         defaults.alpha = 0; % for pinv
         defaults.imag_spkrs_z = [-1, 1];
-        defaults.version = 2;
+        defaults.decoder_type = 2;
+        defaults.version = 3;
     end
     
     % version 1 did not have a version field
@@ -174,8 +175,23 @@ function [ret] = interactive(reset)
     
     % need -V6 so Octave will write in a format MATLAB can read, and vice versa.
     save(defaults_file, varname(defaults), '-V6');
-    fprintf(['\nChoices written to %s.  Use run_dec_interactive to ' ...
-             'create decoders.\n\n'], defaults_file);
+    fprintf('\nChoices written to %s.\n', defaults_file);
+    
+    % make a decoder?
+    disp(defaults)
+    make_decoder = prompt_and_check(...
+        ['\nMake decoder with current settings? (Y/N)\n', ...
+        'Choice [%s]: '], ...
+        'Y', ...
+        'char', @(s)all(ismember(upper(s),'YN')), ...
+        'Should be Y or N, not %s\n');
+    
+    if strcmpi(make_decoder, 'Y')
+        run_dec_interactive;
+    else
+        fprintf('\nUse run_dec_interactive(), to make decoders.\n')
+    end
+
 end
 
 function [ret] = prompt_and_check(prompt, def, ret_type, check, ...
