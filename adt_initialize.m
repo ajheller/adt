@@ -35,9 +35,19 @@ adt_set_defaults( ...
     'plots_visible', 'on', ...
     'decoder_dir', ambi_dir('decoders'));
 
+% plotly
+if true
+    plotly_path = fullfile(install_dir, 'matlab', 'plotly');
+    addpath(genpath(plotly_path));
+    getplotlyoffline('https://cdn.plot.ly/plotly-latest.min.js');
+    fprintf('Plotly initialized\n');
+end
+
 if exist('adt_initialize_local.m', 'file')
     fprintf('\nRunning local initializations.\n')
     adt_initialize_local; % octave gets an error if () here.
+else
+    1;
 end
 
 clear d install_dir
