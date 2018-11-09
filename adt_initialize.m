@@ -38,9 +38,11 @@ adt_set_defaults( ...
 % plotly
 if true
     plotly_path = fullfile(install_dir, 'matlab', 'plotly');
-    addpath(genpath(plotly_path));
-    getplotlyoffline('https://cdn.plot.ly/plotly-latest.min.js');
-    fprintf('Plotly initialized\n');
+    if exist(plotly_path, 'dir')
+        addpath(genpath(plotly_path));
+        getplotlyoffline('https://cdn.plot.ly/plotly-latest.min.js');
+        fprintf('Plotly initialized\n');
+    end
 end
 
 if exist('adt_initialize_local.m', 'file')
