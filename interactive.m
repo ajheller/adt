@@ -26,7 +26,7 @@ function [ret] = interactive(reset)
     if reset
         fprintf('Reseting to default values.\n');
         %display(e)
-        defaults.csv_path = 'example.csv';
+        defaults.csv_path = 'examples/example.csv';
         defaults.speaker_array_name = 'example';
         defaults.coord_code = 'XYZ';
         defaults.units_code = 'MMM';
