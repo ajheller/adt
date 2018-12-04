@@ -74,9 +74,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     if ~exist('decoder_type', 'var') || isempty(decoder_type)
-        D.decoder_type = decoder_type;
-    else
-        D.decoder_type = 2;
+        decoder_type = 2;
     end
         
     %% decoder type
@@ -101,7 +99,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         case 'HP'
             name = [name, sprintf('_%dh%dp', C.h_order, C.v_order)];
         otherwise
-            error('unknown scheme:' %s', C.scheme);
+            error('unknown scheme: %s', C.scheme);
     end
     
     %%
