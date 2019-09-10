@@ -1,16 +1,16 @@
-function [] = write_atk_yml( filename, D, S, M, C )
+function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind )
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
 
-    Gamma = ones(size(0:max(C.v_order,C.h_order)));
+    [Gamma, g0, g0_type] = ambi_shelf_gains(C, S, match_type);
 
     %% argument defaults
     if isempty(filename)
         fid.empty = 1; % write to console
     else
-        [fid.basic,msg] = fopen([filename '-basic.yml'],'w');
-        [fid.rEmax,msg] = fopen([filename '-rEmax.yml'],'w');
-        [fid.in_phase,msg] = fopen([filename '-in_phase.yml'],'w');
+        [fid.basic,msg] = fopen([filename '-beam-basic-match-' match_type '.yml'],'w');
+        [fid.energy,msg] = fopen([filename '-beam-energy-match-' match_type '.yml'],'w');
+        [fid.controlled,msg] = fopen([filename '-beam-controlled-match-' match_type '.yml'],'w');
         fid.empty = 0;
         if msg
             error([msg ': ' filename]);
@@ -28,40 +28,34 @@ function [] = write_atk_yml( filename, D, S, M, C )
     fn = fieldnames(fid);
     for k=1:numel(fn)
         fprintf(fid.(fn{k}), 'type : ''decoder''\n\n');
-        fprintf(fid.(fn{k}), 'kind : ''dirs''\n\n');
-        fprintf(fid.(fn{k}), 'set : ''HOA3''\n\n');
+        fprintf(fid.(fn{k}), ['kind : ''ADT-' decoder_kind '''\n\n']);
+        fprintf(fid.(fn{k}), 'ordering : ''ACN''\n\n');
+        fprintf(fid.(fn{k}), 'normalisation : ''N3D''\n\n');
+        fprintf(fid.(fn{k}), ['beam : ''' (fn{k}) '''\n\n']);
+        fprintf(fid.(fn{k}), ['match : ''' match_type '''\n\n']);
+        fprintf(fid.(fn{k}), ['set : ''HOA' num2str(C.h_order) '''\n\n']);
         fprintf(fid.(fn{k}), 'directions : [\n');
         write_dirs(fid.(fn{k}), S);
         fprintf(fid.(fn{k}), ']\n\n');
         fprintf(fid.(fn{k}), 'matrix : [\n');
     end
     switch D.decoder_type  %#ok<UNRCH>
-        case { 2, 3 }
-            write_rows(fid.rEmax, ambi_apply_gamma(M.hf, Gamma, C));
-            fprintf(fid.rEmax, ']');
-            write_rows(fid.basic, M.lf);
-            fprintf(fid.basic, ']');
-            write_rows(fid.in_phase, ambi_apply_gamma(M.lf, ...
-                ambi_in_phase_gains(C, S), C));
-            fprintf(fid.in_phase, ']');
-        case {1}
-            write_rows(fid.rEmax, ambi_apply_gamma(M, Gamma, C));
-            fprintf(fid.rEmax, ']');
-            write_rows(fid.in_phase, ambi_apply_gamma(M, ...
-                ambi_in_phase_gains(C, S), C));
-            fprintf(fid.in_phase, ']');
-        case {4}
-            write_rows(fid.in_phase, ambi_apply_gamma(M, ...
-                ambi_in_phase_gains(C, S), C));
-                fprintf(fid.in_phase, ']');
-        otherwise
-            error('unknown decoder type %d', D.decoder_type)
+        case { 2 }
+            M = M.lf
     end
+    write_rows(fid.energy, ambi_apply_gamma(M, Gamma, C));
+    fprintf(fid.energy, ']');
+    write_rows(fid.basic, M);
+    fprintf(fid.basic, ']');
+    write_rows(fid.controlled, ambi_apply_gamma(M, ...
+        ambi_in_phase_gains(C, S), C));
+    fprintf(fid.controlled, ']');
+
     %% clean up
     if fid.empty ~=1
-        fclose(fid.rEmax);
+        fclose(fid.energy);
         fclose(fid.basic);
-        fclose(fid.in_phase);
+        fclose(fid.controlled);
     end
 end
 
