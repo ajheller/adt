@@ -1,4 +1,4 @@
-function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind )
+function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, alpha, elevation_range)
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
 
@@ -8,9 +8,9 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind )
     if isempty(filename)
         fid.empty = 1; % write to console
     else
-        [fid.basic,msg] = fopen([filename '-beam-basic-match-' match_type '.yml'],'w');
+        [fid.basic,msg] = fopen([filename '-beam-basic-match-none.yml'],'w');
         [fid.energy,msg] = fopen([filename '-beam-energy-match-' match_type '.yml'],'w');
-        [fid.controlled,msg] = fopen([filename '-beam-controlled-match-' match_type '.yml'],'w');
+        [fid.controlled,msg] = fopen([filename '-beam-controlled-match-none.yml'],'w');
         fid.empty = 0;
         if msg
             error([msg ': ' filename]);
@@ -32,7 +32,17 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind )
         fprintf(fid.(fn{k}), 'ordering : ''ACN''\n\n');
         fprintf(fid.(fn{k}), 'normalisation : ''N3D''\n\n');
         fprintf(fid.(fn{k}), ['beam : ''' (fn{k}) '''\n\n']);
-        fprintf(fid.(fn{k}), ['match : ''' match_type '''\n\n']);
+        if strcmp((fn{k}),'energy')
+            fprintf(fid.(fn{k}), ['match : ''' match_type '''\n\n']);
+        else
+            fprintf(fid.(fn{k}), ['match : ''none''\n\n']);
+        end
+        if exist('alpha', 'var')
+            fprintf(fid.(fn{k}), ['alpha : ' num2str(alpha) '\n\n']);
+        end
+        if exist('elevation_range', 'var')
+            fprintf(fid.(fn{k}), ['elevation_range : ' num2str(elevation_range) '\n\n']);
+        end
         fprintf(fid.(fn{k}), ['set : ''HOA' num2str(C.h_order) '''\n\n']);
         fprintf(fid.(fn{k}), 'directions : [\n');
         write_dirs(fid.(fn{k}), S);

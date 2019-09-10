@@ -24,4 +24,4 @@ S = ambi_mat2spkr_array(directions_path, 'AER', 'RRM');
 
 [D, S, M, C, default_out_path] = ambi_run_pinv(S, C, [], [], false, mixed_order_scheme, alpha, decoder_type);
 
-write_atk_yml(out_path, D, S, M, C, match_type, 'pinv')
+write_atk_yml(out_path, D, S, M, C, match_type, 'pinv', alpha)
