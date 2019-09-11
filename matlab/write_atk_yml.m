@@ -1,4 +1,4 @@
-function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, alpha, elevation_range)
+function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, imag_spkrs, alpha, elevation_range)
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
 
@@ -28,7 +28,7 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, alp
     fn = fieldnames(fid);
     for k=1:numel(fn)
         fprintf(fid.(fn{k}), 'type : ''decoder''\n\n');
-        fprintf(fid.(fn{k}), ['kind : ''ADT-' decoder_kind '''\n\n']);
+        fprintf(fid.(fn{k}), ['kind : ''ADT' decoder_kind '''\n\n']);
         fprintf(fid.(fn{k}), 'ordering : ''ACN''\n\n');
         fprintf(fid.(fn{k}), 'normalisation : ''N3D''\n\n');
         fprintf(fid.(fn{k}), ['beam : ''' (fn{k}) '''\n\n']);
@@ -37,11 +37,14 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, alp
         else
             fprintf(fid.(fn{k}), ['match : ''none''\n\n']);
         end
-        if exist('alpha', 'var')
+        if ~isempty(imag_spkrs)
+            fprintf(fid.(fn{k}), ['imaginarySpeakers : ' num2str(imag_spkrs) '\n\n']);
+        end
+        if ~isempty(alpha)
             fprintf(fid.(fn{k}), ['alpha : ' num2str(alpha) '\n\n']);
         end
-        if exist('elevation_range', 'var')
-            fprintf(fid.(fn{k}), ['elevation_range : ' num2str(elevation_range) '\n\n']);
+        if ~isempty(elevation_range)
+            fprintf(fid.(fn{k}), ['elevationRange : ' num2str(elevation_range) '\n\n']);
         end
         fprintf(fid.(fn{k}), ['set : ''HOA' num2str(C.h_order) '''\n\n']);
         fprintf(fid.(fn{k}), 'directions : [\n');

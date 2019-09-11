@@ -24,4 +24,4 @@ S = ambi_mat2spkr_array(directions_path, 'AER', 'RRM');
 
 [D, S, M, C, default_out_path] = ambi_run_allrad(S, C, imag_spkrs, [], false, mixed_order_scheme, false, decoder_type);
 
-write_atk_yml(out_path, D, S, M, C, match_type, 'allrad')
+write_atk_yml(out_path, D, S, M, C, match_type, 'allrad', imag_spkrs, [], [])
