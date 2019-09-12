@@ -6,14 +6,12 @@ v_order = str2num(arg_list{2});
 alpha = str2num(arg_list{3})
 elevation_range = eval(arg_list{4});
 mixed_order_scheme = arg_list{5};
-ordering_rule = 'ACN';
-encoding_convention = 'N3D';
-directions_path = arg_list{6};
-match_type = arg_list{7};
-out_path = arg_list{8};
-
-
-disp(elevation_range);
+ordering_rule = arg_list{6};
+encoding_convention = arg_list{7};
+directions_path = arg_list{8};
+match_type = arg_list{9};
+yml_out_path = arg_list{10};
+out_path = arg_list{11};
 
 [install_dir, ~, ~ ] = fileparts(mfilename('fullpath'));
 
@@ -25,6 +23,6 @@ C = ambi_channel_definitions(h_order, v_order, mixed_order_scheme, ordering_rule
 
 S = ambi_mat2spkr_array(directions_path, 'AER', 'RRM');
 
-[D, S, M, C] = ambi_run_SSF(S, C, [], [], false, mixed_order_scheme, alpha, elevation_range);
+[D, S, M, C] = ambi_run_SSF(S, C, [], out_path, false, mixed_order_scheme, alpha, elevation_range);
 
-write_atk_yml(out_path, D, S, M, C, match_type, 'ssf', [], alpha, elevation_range)
+write_atk_yml(yml_out_path, D, S, M, C, match_type, 'ssf', [], alpha, elevation_range)

@@ -8,9 +8,9 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, ima
     if isempty(filename)
         fid.empty = 1; % write to console
     else
-        [fid.basic,msg] = fopen([filename '-beam-basic-match-none.yml'],'w');
+        [fid.basic,msg] = fopen([filename '-beam-basic-match-amp.yml'],'w');
         [fid.energy,msg] = fopen([filename '-beam-energy-match-' match_type '.yml'],'w');
-        [fid.controlled,msg] = fopen([filename '-beam-controlled-match-none.yml'],'w');
+        [fid.controlled,msg] = fopen([filename '-beam-controlled-match-amp.yml'],'w');
         fid.empty = 0;
         if msg
             error([msg ': ' filename]);
@@ -32,19 +32,35 @@ function [] = write_atk_yml( filename, D, S, M, C, match_type, decoder_kind, ima
         fprintf(fid.(fn{k}), 'ordering : ''ACN''\n\n');
         fprintf(fid.(fn{k}), 'normalisation : ''N3D''\n\n');
         fprintf(fid.(fn{k}), ['beam : ''' (fn{k}) '''\n\n']);
-        if strcmp((fn{k}),'energy')
+        if strcmp(decoder_kind,'allrad')
             fprintf(fid.(fn{k}), ['match : ''' match_type '''\n\n']);
         else
-            fprintf(fid.(fn{k}), ['match : ''none''\n\n']);
+            fprintf(fid.(fn{k}), ['match : ''amp''\n\n']);
         end
-        if ~isempty(imag_spkrs)
-            fprintf(fid.(fn{k}), ['imaginarySpeakers : ' num2str(imag_spkrs) '\n\n']);
+        if strcmp(decoder_kind,'allrad')
+          if isscalar(imag_spkrs)
+              fprintf(fid.(fn{k}), ['imagSpeakers : ' num2str(imag_spkrs) '\n\n']);
+          else
+              fprintf(fid.(fn{k}), 'imagSpeakers : [');
+              for i=1:length(imag_spkrs)
+                  fprintf(fid.(fn{k}), [num2str(imag_spkrs(i)) ', '])
+              end
+              fprintf(fid.(fn{k}), ']\n\n');
+          end
         end
-        if ~isempty(alpha)
+        if strcmp(decoder_kind,'pinv') || strcmp(decoder_kind,'ssf')
             fprintf(fid.(fn{k}), ['alpha : ' num2str(alpha) '\n\n']);
         end
-        if ~isempty(elevation_range)
-            fprintf(fid.(fn{k}), ['elevationRange : ' num2str(elevation_range) '\n\n']);
+        if strcmp(decoder_kind,'ssf')
+            if isscalar(elevation_range)
+                fprintf(fid.(fn{k}), ['elevationRange : ' num2str(elevation_range) '\n\n']);
+            else
+                fprintf(fid.(fn{k}), 'elevationRange : [');
+                for i=1:length(elevation_range)
+                    fprintf(fid.(fn{k}), [num2str(elevation_range(i)) ', '])
+                end
+                fprintf(fid.(fn{k}), ']\n\n');
+            end
         end
         fprintf(fid.(fn{k}), ['set : ''HOA' num2str(C.h_order) '''\n\n']);
         fprintf(fid.(fn{k}), 'directions : [\n');
