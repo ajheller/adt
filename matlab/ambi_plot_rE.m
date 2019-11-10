@@ -110,7 +110,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     %% rV rE direction difference plot
     if true
-        gcadd = figure('visible', adt_get_default('plots_visible', 'on'));;
+        gcadd = figure('visible', adt_get_default('plots_visible', 'on'));
         set(gcadd,'numbertitle','on','name', 'rV rE direction difference');
         imagesc( geo.az(1,:)*180/pi, geo.el(:,1)*180/pi,...
             reshape(ambi_dir_diff(rV.u,rE.u) .* 180/pi, size(geo.x)));
@@ -132,7 +132,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %    http://octave.1599824.n4.nabble.com/FLTK-refresh-required-td4655874.html
     if true
         
-        gca2=figure('visible', adt_get_default('plots_visible', 'on'));;
+        gca2=figure('visible', adt_get_default('plots_visible', 'on'));
         
         figtitle(fig_title_sanitized, ...
             'fontsize', 16, 'fontweight', 'bold');
@@ -214,7 +214,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         %axis([-180,180-4,-90,90]);  %% FIXME
         colorbar;
         caxis([-6,6]);
-        title_bold18('Energy gain vs. test dir');
+        title_bold18('Energy gain (dB) vs. test dir');
         %refresh;
         
         %
@@ -281,7 +281,7 @@ end
 
 function label_cardinal_directions(radius)
     hold_state = ishold();
-    if ~hold_state, hold on; end;
+    if ~hold_state, hold on; end
     qs = eye(3);
     qrad = 1.5;
     quiver3(-qrad*qs(:,1),-qrad*qs(:,2),-qrad*qs(:,3), ...
@@ -295,7 +295,7 @@ function label_cardinal_directions(radius)
     text(0,0,radius,  'Top',   'HorizontalAlignment', 'center');
     text(0,0,-radius, 'Bottom','HorizontalAlignment', 'center');
     hold off
-    if ~hold_state, hold off; end;
+    if ~hold_state, hold off; end
 end
 
 function set_surface_rendering( axis, obj, shaded_renderer )
@@ -326,7 +326,7 @@ function [ ] = ambi_plot_rV( rE, E, geo, fig_title, fig_title_sanitized )
     shaded_renderer = ~inOctave();
     if true
         
-        gca2=figure('visible', adt_get_default('plots_visible', 'on'));;
+        gca2=figure('visible', adt_get_default('plots_visible', 'on'));
         
         figtitle(fig_title_sanitized, ...
             'fontsize', 16, 'fontweight', 'bold');
