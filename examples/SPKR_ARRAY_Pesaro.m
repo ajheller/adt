@@ -1,7 +1,7 @@
 function [ S ] = SPKR_ARRAY_Pesaro()
     %UNTITLED Summary of this function goes here
     %   Detailed explanation goes here
-    
+    % http://www.rossinispace.org
     %% defaults
     if ~exist('r','var'), r = 1; end
     if ~exist('te','var'), te = 45; end
