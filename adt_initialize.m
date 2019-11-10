@@ -36,12 +36,16 @@ adt_set_defaults( ...
     'decoder_dir', ambi_dir('decoders'));
 
 % plotly
-if true
+if ~inOctave()
     plotly_path = fullfile(install_dir, 'matlab', 'plotly');
     if exist(plotly_path, 'dir')
-        addpath(genpath(plotly_path));
-        getplotlyoffline('https://cdn.plot.ly/plotly-latest.min.js');
-        fprintf('Plotly initialized\n');
+        try
+            addpath(genpath(plotly_path));
+            getplotlyoffline('https://cdn.plot.ly/plotly-latest.min.js');
+            fprintf('Plotly initialized\n');
+        catch e
+            disp(e)
+        end
     end
 end
 
