@@ -49,14 +49,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     % $Id$
     
     %% argument defaults
-    if ~exist('coord_code','var'), coord_code = 'AER'; end;
+    if ~exist('coord_code','var'), coord_code = 'AER'; end
     if ~exist('unit_code','var'),  unit_code  = 'DDM'; end
+    
+    S.coord_code = coord_code;
+    S.unit_code = unit_code;
     
     if ~exist('origin_xyz', 'var')
         origin_xyz = zeros(3,1);
     else
         warning('Origin shift not implemented yet.');
     end
+    
+    S.origin_xyz = origin_xyz;
     
     % when A is a string, read coordinates from file
     if ischar(A)
@@ -71,25 +76,29 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     %%
-    
+    S.A = A;
     A = double(A);
     
     %% unit conversions
     for iCol = 1:numel(unit_code)
         switch unit_code(iCol)
-            case { 'd', 'D' }  % degrees
+            case { 'd', 'D' }  % Degrees
                 A(:,iCol) = A(:,iCol) * pi/180;
-            case { 'g', 'G' }  % gradians (gon
+            case { 'g', 'G' }  % Gradians (gon, grad, grade, metric degree)
                 A(:,iCol) = A(:,iCol) * pi/200;
-            case { 'r', 'R' }  % radians
+            case { 'r', 'R' }  % Radians
                 %nada
-            case { 'c', 'C' }  % centimeters
+            case { 'c', 'C' }  % Centimeters
                 A(:,iCol) = A(:,iCol) / 100;
-            case { 'f', 'F' }  % feet
+            case { 'f', 'F' }  % Feet
                 A(:,iCol) = A(:,iCol) * 12*2.54/100;
-            case { 'i', 'I' }  % inches
+            case { 'l', 'L' }  % furLongs
+                A(:,iCol) = A(:,iCol) * 660*12*2.54/100;
+            case { 'i', 'I' }  % Inches
                 A(:,iCol) = A(:,iCol) * 2.54/100;
-            case { 'm', 'M' }  % meters
+            case { 's', 'S' }  % Smoots
+                A(:,iCol) = A(:,iCol) * 67*2.54/100;
+            case { 'm', 'M' }  % Meters
                 %nada
             otherwise
                 error('unknown unit_code: %c', unit_code(iCol));
@@ -127,16 +136,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 Ac(3)='z';
                 
                 % spherical
-            case {'a', 'A'}  % spherical or cylindrical azimuth
+            case {'a', 'A'}  % spherical or cylindrical Azimuth
                 AA(:,1) = A(:,iCol);
                 Ac(1) = 'a';
-            case {'e', 'E'}  % spherical elevation
+            case {'e', 'E'}  % spherical Elevation
                 AA(:,3) = A(:,iCol);
                 Ac(3) = 'e';
-            case {'n', 'N'}  % spherical zenith angle
+            case {'n', 'N', 'c', 'C'}  % spherical zeNith angle, aka Colattitude
                 AA(:,3) = pi/2 - A(:,iCol);
                 Ac(3) = 'e';
-            case {'r', 'R'}  % spherical radius
+            case {'r', 'R'}  % spherical Radius
                 AA(:,2) = A(:,iCol);
                 Ac(2) = 'r';
             otherwise
@@ -177,5 +186,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         S.id = arrayfun(@(i)sprintf('S%02i', i), 1:numel(S.x),...
             'UniformOutput', false);
     end
-    
+    % make sure S.id is a column vector
+    S.id = S.id(:);
 end
