@@ -10,6 +10,10 @@ function [ x ] = ambi_optimize_matrix2( M, C, S, test_dirs )
         fprintf('loading test_dirs');
     end
     
+    if ~exist('dag_builder', 'file')
+        addpath('/Users/heller/Documents/MATLAB/AutoDiff/')
+    end
+    
     n_test_dirs = length(test_dirs.az);
     Su = [ S.x, S.y, S.z ]';
     
