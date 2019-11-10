@@ -52,7 +52,7 @@ function [gca] = ambi_plot_dir_error_grid(gca, re, geo, S, V, var_name, ...
             'HorizontalAlignment', 'left', 'FontSize', 18);
     end
     
-    if exist('V', 'var') && ~isempty(V)
+    if false %exist('V', 'var') && ~isempty(V)
         % virtual speaker locations
         [Vaz,Vel] = cart2sph(V.x, V.y, V.z);
         plot(Vaz*180/pi,Vel*180/pi, 'sk');
