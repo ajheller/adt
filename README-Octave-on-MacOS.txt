@@ -1,3 +1,8 @@
+Update 3-Nov-2019
+Octave 4.4 for MacOS available from:
+       https://octave-app.org/Download.html
+
+-----
 Update 29-Feb-2016
 
 There is now a binary installer for Octave 3.8.0 for OSX 10.9.1 or
