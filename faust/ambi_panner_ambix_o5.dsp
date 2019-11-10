@@ -1,4 +1,4 @@
-declare name		"ambixPanner_o5";
+declare name		"ambixPanner_o6";
 declare version 	"1.0";
 declare author 		"AmbisonicDecoderToolkit";
 declare license 	"GPL";
@@ -7,7 +7,7 @@ declare copyright	"(c) Aaron J. Heller 2013";
 math = library("math.lib");    // for PI
 music = library("music.lib");  // for "noise"
 
-process = ambix_panner(5);
+process = ambix_panner(6);
 
 ambix_panner(N) = _,test_sig : select2(test_ui) <: gain(pg) : ambi_order_gates((N+1)^2)
 with {
@@ -69,7 +69,20 @@ with {
         (1/4)*sqrt(105)*z*(pow(x, 2) - pow(y, 2))*(3*pow(z, 2) - 1),
         (1/16)*sqrt(70)*(pow(x, 3) - 3*x*pow(y, 2))*(9*pow(z, 2) - 1),
         (3/8)*sqrt(35)*z*(pow(x, 4) - 6*pow(x, 2)*pow(y, 2) + pow(y, 4)),
-        (3/16)*sqrt(14)*(pow(x, 5) - 10*pow(x, 3)*pow(y, 2) + 5*x*pow(y, 4)) );
+        (3/16)*sqrt(14)*(pow(x, 5) - 10*pow(x, 3)*pow(y, 2) + 5*x*pow(y, 4)), 
+        (1/32)*sqrt(462)*(6*pow(x, 5)*y - 20*pow(x, 3)*pow(y, 3) + 6*x*pow(y, 5)),
+        (3/16)*sqrt(154)*z*(5*pow(x, 4)*y - 10*pow(x, 2)*pow(y, 3) + pow(y, 5)),
+        (3/16)*sqrt(7)*(11*pow(z, 2) - 1)*(4*pow(x, 3)*y - 4*x*pow(y, 3)),
+        (1/16)*sqrt(210)*z*(11*pow(z, 2) - 3)*(3*pow(x, 2)*y - pow(y, 3)),
+        (1/16)*sqrt(210)*x*y*(33*pow(z, 4) - 18*pow(z, 2) + 1),
+        (1/8)*sqrt(21)*y*z*(33*pow(z, 4) - 30*pow(z, 2) + 5),
+        (1/16)*(231*pow(z, 6) - 315*pow(z, 4) + 105*pow(z, 2) - 5),
+        (1/8)*sqrt(21)*x*z*(33*pow(z, 4) - 30*pow(z, 2) + 5),
+        (1/32)*sqrt(210)*(pow(x, 2) - pow(y, 2))*(33*pow(z, 4) - 18*pow(z, 2) + 1),
+        (1/16)*sqrt(210)*z*(pow(x, 3) - 3*x*pow(y, 2))*(11*pow(z, 2) - 3),
+        (3/16)*sqrt(7)*(11*pow(z, 2) - 1)*(pow(x, 4) - 6*pow(x, 2)*pow(y, 2) + pow(y, 4)),
+        (3/16)*sqrt(154)*z*(pow(x, 5) - 10*pow(x, 3)*pow(y, 2) + 5*x*pow(y, 4)),
+        (1/32)*sqrt(462)*(pow(x, 6) - 15*pow(x, 4)*pow(y, 2) + 15*pow(x, 2)*pow(y, 4) - pow(y, 6))); 
 };
 
 // gain bus
@@ -92,3 +105,54 @@ smooth(c) = *(1-c) : +~*(c);
 dezipper = smooth(0.999);
 
 
+gains_ACN_SN3D  = 
+        ( 1,
+        y,
+        z,
+        x,
+        sqrt(3)*x*y,
+        sqrt(3)*y*z,
+        (1/2)*(3*pow(z, 2) - 1),
+        sqrt(3)*x*z,
+        (1/2)*sqrt(3)*(pow(x, 2) - pow(y, 2)),
+        (1/4)*sqrt(10)*(3*pow(x, 2)*y - pow(y, 3)),
+        sqrt(15)*x*y*z,
+        (1/4)*sqrt(6)*y*(5*pow(z, 2) - 1),
+        (1/2)*z*(5*pow(z, 2) - 3),
+        (1/4)*sqrt(6)*x*(5*pow(z, 2) - 1),
+        (1/2)*sqrt(15)*z*(pow(x, 2) - pow(y, 2)),
+        (1/4)*sqrt(10)*(pow(x, 3) - 3*x*pow(y, 2)),
+        (1/8)*sqrt(35)*(4*pow(x, 3)*y - 4*x*pow(y, 3)),
+        (1/4)*sqrt(70)*z*(3*pow(x, 2)*y - pow(y, 3)),
+        (1/2)*sqrt(5)*x*y*(7*pow(z, 2) - 1),
+        (1/4)*sqrt(10)*y*z*(7*pow(z, 2) - 3),
+        (1/8)*(35*pow(z, 4) - 30*pow(z, 2) + 3),
+        (1/4)*sqrt(10)*x*z*(7*pow(z, 2) - 3),
+        (1/4)*sqrt(5)*(pow(x, 2) - pow(y, 2))*(7*pow(z, 2) - 1),
+        (1/4)*sqrt(70)*z*(pow(x, 3) - 3*x*pow(y, 2)),
+        (1/8)*sqrt(35)*(pow(x, 4) - 6*pow(x, 2)*pow(y, 2) + pow(y, 4)),
+        (3/16)*sqrt(14)*(5*pow(x, 4)*y - 10*pow(x, 2)*pow(y, 3) + pow(y, 5)),
+        (3/8)*sqrt(35)*z*(4*pow(x, 3)*y - 4*x*pow(y, 3)),
+        (1/16)*sqrt(70)*(9*pow(z, 2) - 1)*(3*pow(x, 2)*y - pow(y, 3)),
+        (1/2)*sqrt(105)*x*y*z*(3*pow(z, 2) - 1),
+        (1/8)*sqrt(15)*y*(21*pow(z, 4) - 14*pow(z, 2) + 1),
+        (1/8)*z*(63*pow(z, 4) - 70*pow(z, 2) + 15),
+        (1/8)*sqrt(15)*x*(21*pow(z, 4) - 14*pow(z, 2) + 1),
+        (1/4)*sqrt(105)*z*(pow(x, 2) - pow(y, 2))*(3*pow(z, 2) - 1),
+        (1/16)*sqrt(70)*(pow(x, 3) - 3*x*pow(y, 2))*(9*pow(z, 2) - 1),
+        (3/8)*sqrt(35)*z*(pow(x, 4) - 6*pow(x, 2)*pow(y, 2) + pow(y, 4)),
+        (3/16)*sqrt(14)*(pow(x, 5) - 10*pow(x, 3)*pow(y, 2) + 5*x*pow(y, 4)),
+        (1/32)*sqrt(462)*(6*pow(x, 5)*y - 20*pow(x, 3)*pow(y, 3) + 6*x*pow(y, 5)),
+        (3/16)*sqrt(154)*z*(5*pow(x, 4)*y - 10*pow(x, 2)*pow(y, 3) + pow(y, 5)),
+        (3/16)*sqrt(7)*(11*pow(z, 2) - 1)*(4*pow(x, 3)*y - 4*x*pow(y, 3)),
+        (1/16)*sqrt(210)*z*(11*pow(z, 2) - 3)*(3*pow(x, 2)*y - pow(y, 3)),
+        (1/16)*sqrt(210)*x*y*(33*pow(z, 4) - 18*pow(z, 2) + 1),
+        (1/8)*sqrt(21)*y*z*(33*pow(z, 4) - 30*pow(z, 2) + 5),
+        (1/16)*(231*pow(z, 6) - 315*pow(z, 4) + 105*pow(z, 2) - 5),
+        (1/8)*sqrt(21)*x*z*(33*pow(z, 4) - 30*pow(z, 2) + 5),
+        (1/32)*sqrt(210)*(pow(x, 2) - pow(y, 2))*(33*pow(z, 4) - 18*pow(z, 2) + 1),
+        (1/16)*sqrt(210)*z*(pow(x, 3) - 3*x*pow(y, 2))*(11*pow(z, 2) - 3),
+        (3/16)*sqrt(7)*(11*pow(z, 2) - 1)*(pow(x, 4) - 6*pow(x, 2)*pow(y, 2) + pow(y, 4)),
+        (3/16)*sqrt(154)*z*(pow(x, 5) - 10*pow(x, 3)*pow(y, 2) + 5*x*pow(y, 4)),
+        (1/32)*sqrt(462)*(pow(x, 6) - 15*pow(x, 4)*pow(y, 2) + 15*pow(x, 2)*pow(y, 4) - pow(y, 6)) 
+        );
