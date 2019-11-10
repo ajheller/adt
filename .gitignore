@@ -10,3 +10,5 @@
 decoders/*
 local/*
 data/thrive*
+matlab/plotly/*
+*.bidule
