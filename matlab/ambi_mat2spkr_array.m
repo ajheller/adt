@@ -15,13 +15,15 @@ function [ S ] = ambi_mat2spkr_array(A, coord_code, unit_code, name, ids, origin
     %     can be in any order and mixed, e.g. ARZ for cylindrical.
     %
     %   unit_code indentifes units for each coordinate (default: DDM)
-    %     D = degrees
-    %     R = radians
-    %     G = grads
-    %     C = centimeters
-    %     M = meters
-    %     F = feet
-    %     I = inches
+    %     D = Degrees
+    %     R = Radians
+    %     G = Gradians (aka - gon, grad, grade, metric degree)
+    %     C = Centimeters
+    %     M = Meters
+    %     F = Feet
+    %     I = Inches
+    %     S = Smoots
+    %     L = furLongs
     %
     %   name optional name of speaker array, defaults to filename
     %
