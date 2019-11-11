@@ -15,13 +15,15 @@ function [ S ] = ambi_mat2spkr_array(A, coord_code, unit_code, name, ids, origin
     %     can be in any order and mixed, e.g. ARZ for cylindrical.
     %
     %   unit_code indentifes units for each coordinate (default: DDM)
-    %     D = degrees
-    %     R = radians
-    %     G = grads
-    %     C = centimeters
-    %     M = meters
-    %     F = feet
-    %     I = inches
+    %     D = Degrees
+    %     R = Radians
+    %     G = Gradians (aka - gon, grad, grade, metric degree)
+    %     C = Centimeters
+    %     M = Meters
+    %     F = Feet
+    %     I = Inches
+    %     S = Smoots
+    %     L = furLongs
     %
     %   name optional name of speaker array, defaults to filename
     %
@@ -125,17 +127,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 % FIXME: I don't like this, but its the only thing I can
                 %        think of that doesn't potentially break other
                 %        stuff.
-            case {'u', 'U'}  % Cartesian X
+            case {'u', 'U'}  % Cartesian -X
                 AA(:,1) = -A(:,iCol);
                 Ac(1)='x';
-            case {'v', 'V'}  % Cartesian Y
+            case {'v', 'V'}  % Cartesian -Y
                 AA(:,2) = -A(:,iCol);
                 Ac(2)='y';
-            case {'w', 'W'}  % Cartesian Z
+            case {'w', 'W'}  % Cartesian -Z
                 AA(:,3) = -A(:,iCol);
                 Ac(3)='z';
                 
-                % spherical
+                % spherical and cylindircal 
             case {'a', 'A'}  % spherical or cylindrical Azimuth
                 AA(:,1) = A(:,iCol);
                 Ac(1) = 'a';
@@ -145,7 +147,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             case {'n', 'N', 'c', 'C'}  % spherical zeNith angle, aka Colattitude
                 AA(:,3) = pi/2 - A(:,iCol);
                 Ac(3) = 'e';
-            case {'r', 'R'}  % spherical Radius
+            case {'r', 'R'}  % spherical or cylindrical Radius
+                % note that radius is used for two different measurements
+                %   spherical: r is distance from origin
+                %   cylindrical: r is distance from Z-axis
                 AA(:,2) = A(:,iCol);
                 Ac(2) = 'r';
             otherwise
@@ -154,26 +159,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     %% coordinate untangling
-    %    note that S.x, S.y, S.z are the components of a unit vector
-    %    (FIXME should change to ux, uy, uz at some point)
+    %   note that S.x, S.y, S.z are the components of a unit vector
+    %   FIXME! should change to ux, uy, uz at some pointxs
     switch Ac
         case 'xyz' % cartesian
-            % AA = AA - origin_xyz(ones(length(AA),1),:);
-            
             [S.az, S.el, S.r] = cart2sph(AA(:,1),AA(:,2),AA(:,3));
-            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1);
+            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1);  % unit vector, r=1
         case 'are' % spherical
             % first a round trip to Cartisian and back to put angle in
             % principle range, to fix error reported by Paul Power
             [tx, ty, tz] = sph2cart(AA(:,1), AA(:,3), AA(:,2));
             [S.az, S.el, S.r] = cart2sph(tx, ty, tz);
-            % FIXME -- make sure az and el are in principle range FIXME
-            %[S.az, S.r, S.el] = deal(AA(:,1), AA(:,2), AA(:,3));
-            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1);
+            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1); % unit vector, r=1
         case 'arz' % cylindrical
             [S.x, S.y, S.z] = pol2cart(AA(:,1), AA(:,2), AA(:,3));
             [S.az, S.el, S.r] = cart2sph(S.x, S.y, S.z);
-            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1);
+            [S.x, S.y, S.z] = sph2cart(S.az, S.el, 1); % unit vector, r=1
         otherwise
             error('ambigous coordinate combination: %s', Ac);
     end
