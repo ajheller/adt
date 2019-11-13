@@ -4,13 +4,13 @@
 //------------------------------------------------------------------------------
 
 //declare name		"Fill in name in configuration section below";
-declare version 	"1.2";
+declare version 	"1.3";
 declare author 		"AmbisonicDecoderToolkit";
 declare license 	"BSD 3-Clause License";
 declare copyright	"(c) Aaron J. Heller 2013";
 
 /*
-Copyright (c) 2013, Aaron J. Heller
+Copyright (c) 2013-2019, Aaron J. Heller
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -45,6 +45,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   Author: Aaron J. Heller <heller@ai.sri.com>
   $Id$
 */
+// v 1.3 13-Nov-2019 ajh
+//  . removed definition of route, which is now a language primative
+//    in FAUST
 
 // v 1.2, 28-Oct-2017 ajh
 //  . add 6th-order NFC filters
@@ -379,9 +382,9 @@ gate_bus(order,o)       =  gate(order==o);
 
 
 // route (not used)
-route(n_inputs,n_outputs,outs) = m.bus(n_inputs)
-                               <: par(i,n_outputs,(0,gate_bus(i,outs)):>_)
-                               : m.bus(n_outputs);
+// route(n_inputs,n_outputs,outs) = m.bus(n_inputs)
+//                                <: par(i,n_outputs,(0,gate_bus(i,outs)):>_)
+//                                : m.bus(n_outputs);
 
 //process = route(4,4,(3,1,1,2)); // test
 
