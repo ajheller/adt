@@ -48,7 +48,7 @@ function [ ] = run_dec_BING16(  )
         'S16', [ az(16), el(16), r(16) ] ...
         );
     
-    ambi_run_pinv_ambdec_BING16hack(S,[5,0],[],[],false,'HP');
+    ambi_run_pinv_ambdec_BING16(S,[5,0],[],[],false,'HP');
         
 end
 

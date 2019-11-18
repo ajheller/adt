@@ -1,5 +1,5 @@
-function [speaker_array srf speaker_names] = ambisonic_rigs(rig_name, varargin)
-    % [speaker_array srf speaker_names] = ambisonic_rigs( rig_name, parameters )
+function [speaker_array, srf, speaker_names] = SPKR_ARRAY_regular(rig_name, varargin)
+    % [speaker_array srf speaker_names] = SPKR_ARRAY_regular( rig_name, parameters )
 
     % returns positions of speakers for standard ambisonic playback arrays
     % call with rig name only to get info about additional arguments
@@ -35,17 +35,17 @@ function [speaker_array srf speaker_names] = ambisonic_rigs(rig_name, varargin)
             end
 
         case 'hexagon'
-            [speaker_array srf] = ...
-                ambisonic_rigs('polygon', 6, 30);
+            [speaker_array, srf] = ...
+                SPKR_ARRAY_regular('polygon', 6, 30);
             speaker_names = { 's1' 's2' 's3' 's4' 's5' 's6' };
 
         case 'octagon1'
-            [speaker_array srf] = ...
-                ambisonic_rigs('polygon', 8, 22.5);
+            [speaker_array, srf] = ...
+                SPKR_ARRAY_regular('polygon', 8, 22.5);
             speaker_names = { 's1' 's2' 's3' 's4' 's5' 's6' 's7' 's8' };
         case 'octagon2'
-            [speaker_array srf] = ...
-                ambisonic_rigs('polygon', 8, 0);
+            [speaker_array, srf] = ...
+                SPKR_ARRAY_regular('polygon', 8, 0);
             speaker_names = { 's1' 's2' 's3' 's4' 's5' 's6' 's7' 's8' };
 
         case {'surround1', 'surround', '5.1', 'itu'}
@@ -54,8 +54,8 @@ function [speaker_array srf speaker_names] = ambisonic_rigs(rig_name, varargin)
             speaker_names = {'C' 'L' 'LS' 'RS' 'R'};
 
         case 'cube'
-            [speaker_array srf] = ...
-                ambisonic_rigs('cuboid', 1, 1, 1);
+            [speaker_array, srf] = ...
+                SPKR_ARRAY_regular('cuboid', 1, 1, 1);
 
         case 'lateral-birectangle'
             if nargin < 3
