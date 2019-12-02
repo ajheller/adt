@@ -5,9 +5,14 @@
 *.so
 *.zip
 *-svg
+*.bidule
+*.json
+*.cpp
 *~
 #*
-decoders/*
+local/**
+!local/adt_initialize_local_EXAMPLE.m
+decoders/**
 data/thrive*
-matlab/plotly/*
-*.bidule
+matlab/plotly/**
+adt_defaults.mat

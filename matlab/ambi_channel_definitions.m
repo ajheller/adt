@@ -148,7 +148,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     end
                 end
             otherwise
-                error('Unknown ordering_rule: %s', ordering_rule);
+                error('Unknown ordering_rule: %s', orderingRule);
         end
         
         %% mixed order calculation

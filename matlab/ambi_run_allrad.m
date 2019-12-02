@@ -5,7 +5,7 @@ function [D, S, M, C, out_path] = ...
     %   top-level function to design a decoder using Zotter/Framk AllRAD hybrid
     %   ambi/vbap appoarch [1,2]
     %
-    %AMBI_RUN_ALLRAD( S, ambi_order, imag_spkrs, out_path, do_plots, scheme )
+    %AMBI_RUN_ALLRAD( S, ambi_order, imag_spkrs, out_path, do_plots, scheme)
     %  S is speaker array struct
     %  ambi_order is ambisonic order, scalar is full periphonic array,
     %     vector specified mixed order array.
@@ -92,6 +92,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     %% set up channel definitions
     
+    % note this is a no-op if ambi_order is a channel struct
     C = ambi_channel_definitions_convention( ambi_order, [], scheme);
     
     %%
