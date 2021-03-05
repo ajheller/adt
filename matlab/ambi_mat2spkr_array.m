@@ -180,7 +180,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     end
     
     %% speaker IDs
-    if exist('ids', 'var')
+    if exist('ids', 'var') && ~isempty(ids')
         S.id = ids;
     else
         % gensym speaker IDs

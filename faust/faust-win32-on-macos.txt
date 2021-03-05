@@ -4,6 +4,31 @@ Here's what I do to compile Faust to Win32 VSTs on my mac:
  http://crossgcc.rts-software.org/doku.php?id=compiling_for_win32
 
  (NOTE: macports mingw-binutils would not compile)
+12/10/2019
+mingw-w64 is now on MacPorts!
+
+  sudo port install mingw-w64
+
+Notes from install
+--->  Some of the ports you installed have notes:
+  i686-w64-mingw32-gcc has the following notes:
+    If you want your MinGW-generated windows binaries to work under wine
+    out-of-the-box
+    (and they are not statically linked), you can instruct wine
+    to automatically search for dll-s by running:
+        wine regedit
+    Nagivate to:
+        [HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session
+    Manager\Environment]
+    or
+        [HKEY_CURRENT_USER\Environment]
+    and add
+        Z:\opt\local\i686-w64-mingw32\bin
+    to the 'PATH' variable.
+
+
+----
+older...
 
 . add the location of the mingw executables to the PATH, in bash
  PATH=/usr/local/gcc-4.8.0-qt-4.8.4-for-mingw32/win32-gcc/bin:$PATH; export PATH
