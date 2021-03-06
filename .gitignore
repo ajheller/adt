@@ -15,4 +15,5 @@ local/**
 decoders/**
 data/thrive*
 matlab/plotly/**
+matlab/jsonlab-*
 adt_defaults.mat
