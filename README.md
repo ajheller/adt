@@ -1,6 +1,9 @@
 Ambisonic Decoder Toolbox
 =========================
 
+NOTE: If you are looking for the new Python/NumPy implementation mentioned 
+in our AES 2021 paper, it is here (https://bitbucket.org/ambidecodertoolbox/adt_evaluation/)
+
 The Ambisonic Decoder Toolbox is a collection of MATLAB and GNU Octave
 functions for creating Ambisonic Decoders. Currently, it implements
 
