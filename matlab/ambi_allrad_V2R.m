@@ -133,6 +133,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     V.xyz = zeros(size(Vdirs));
     for i = 1 : numel(V.x)    % virtual speakers
         %d  = [V.x(i), V.y(i), V.z(i)];
+        Vxyz = [];
         for j = 1 : size(H,1)  % faces of conv hull of real and img. spkrs
             p0 = [Sa.x(H(j,1)), Sa.y(H(j,1)), Sa.z(H(j,1))];
             p1 = [Sa.x(H(j,2)), Sa.y(H(j,2)), Sa.z(H(j,2))];
@@ -159,7 +160,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 break
             end
         end
-        V.xyz(i,:) = Vxyz;
+        if ~isempty(Vxyz)
+            V.xyz(i,:) = Vxyz;
+        else
+            error('Ray Intersection failed for virtual speaker %d. Please add more imaginary speakers.', i);
+        end
     end
     
 end
