@@ -157,13 +157,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 % fill in gains, normalize for energy
                 V2R(H(j,:),i) = [b_w b_u b_v] ...
                     / sqrt([b_w b_u b_v] * [b_w b_u b_v]');
+                
                 break
             end
         end
         if ~isempty(Vxyz)
             V.xyz(i,:) = Vxyz;
         else
-            error('Ray Intersection failed for virtual speaker %d. Please add more imaginary speakers.', i);
+            [az, el, r] = cart2sph(V.x(i), V.y(i), V.z(i));
+            error(['Ray Intersection failed for virtual speaker %d.\n'...
+                   'azimuth=%f, elevation=%f\n'...
+                   'Please add more imaginary speakers.'], ...
+                   i, az*180/pi, el*180/pi);
         end
     end
     
