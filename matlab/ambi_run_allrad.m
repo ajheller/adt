@@ -130,7 +130,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     %K_old = ambi_sample_Yfms_cart(V.x, V.y, V.z, C);
     K = ambi_sample_Y_cart(V.x, V.y, V.z, C);
     %% M is the basic solution matrix
-    Ma = V2R * pinv(K)';
+    Ma = V2R * pinv(K, 1e-10*max(abs(K(:))))';
     
     M_mm = Ma(Sa.real,:);
     

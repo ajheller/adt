@@ -150,7 +150,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     
     switch 2
         case 1   % straight up mode matching
-            M_mm = pinv(Y)';
+            M_mm = pinv(Y, 1e-10*max(abs(Y(:))))';
             switch D.decoder_type
                 case {2,3}
                     name = [name, '_pinv_match_rV_', gamma_type];
@@ -175,7 +175,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             
             fprintf('singular values = '); disp(diag(YS));
             
-            pinvYS = pinv(YS);
+            pinvYS = pinv(YS, 1e-10*max(abs(YS(:))));
             pinvYSmean = pinvYS;
             pinvYSmean(pinvYS>1e-5) = mean(diag(pinvYS));
             
